@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+ html {
+  overflow-y: scroll;
+}
+
+
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important; /* bg-white */
+  -webkit-text-fill-color: #0f172a !important; /* text-slate-900 */
+}
