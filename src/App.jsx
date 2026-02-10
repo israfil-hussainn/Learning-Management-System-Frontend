@@ -20,7 +20,7 @@ import OfficialSignup from "./Pages/Dashboard/OfficialSignup";
 import PaymentSuccess from "./Pages/Payment/PaymentSuccess";
 import PaymentFailed from "./Pages/Payment/PaymentFailed";
 import MyCourse from "./Pages/Course/MyCourse";
-import UpdateCourse from "./Pages/Course/updateCourse";
+import UpdateCourse from "./Pages/Course/UpdateCourse";
 import StudyPage from "./Pages/Course/StudyPage";
 import AddLectres from "./Pages/Course/AddLectures";
 import LecturesAllInfo from "./Pages/Course/LecturesAllInfo";
