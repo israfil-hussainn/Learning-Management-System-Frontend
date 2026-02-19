@@ -17,6 +17,15 @@ export const createAccount = createAsyncThunk(
   async (data, { rejectWithValue }) => {
     try {
       const res = await axiosInstance.post("user/signup", data);
+      // Persist token immediately after signup so protected routes work
+      const authToken =
+        res.data?.token ??
+        res.data?.user?.token ??
+        res.data?.accessToken ??
+        res.data?.jwt;
+      if (authToken) {
+        localStorage.setItem("token", authToken);
+      }
       return {
         newUser: res.data.user,
         message: res.data.message, 
@@ -265,6 +274,7 @@ const authSlice = createSlice({
           state.isLoggedIn = true;
           state.role = action.payload.newUser.role;
           state.data = action.payload.newUser;
+          // Keep Redux state and localStorage in sync, including token
           localStorage.setItem("isLoggedIn", true);
           localStorage.setItem("role", action.payload.newUser.role);
           localStorage.setItem("data", JSON.stringify(action.payload.newUser));
