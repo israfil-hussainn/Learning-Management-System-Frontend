@@ -1,7 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import toast from "react-hot-toast";
 import axiosInstance from "../../Helpers/axiosInstance";
-import { act } from "react";
 
 // -------------------- Initial State --------------------
 const initialState = {
@@ -13,17 +12,24 @@ const initialState = {
 };
 
 // -------------------- Get All Courses --------------------
-export const getAllCourses = createAsyncThunk("/course/get", async () => {
-  try {
-    const response = axiosInstance.get("/courses/viewCourse");
-    toast.promise(response, {
-      loading: "Loading Courses Data..."
-    });
-    return (await response).data.courses; // list of all courses
-  } catch (error) {
-    toast.error(error?.response?.data?.message);
+export const getAllCourses = createAsyncThunk(
+  "/course/get",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = axiosInstance.get("/courses/viewCourse");
+      toast.promise(response, {
+        loading: "Loading Courses Data...",
+      });
+      const res = await response;
+      return res.data.courses; // list of all courses
+    } catch (error) {
+      const message =
+        error?.response?.data?.message || "Failed to load courses";
+      toast.error(message);
+      return rejectWithValue(error?.response?.data || { message });
+    }
   }
-});
+);
 
 // -------------------- Get Course By ID --------------------
 export const getCourseById = createAsyncThunk("/course/getById", async (id) => {

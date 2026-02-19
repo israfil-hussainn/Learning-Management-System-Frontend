@@ -44,6 +44,13 @@ export const login = createAsyncThunk(
       localStorage.setItem("isLoggedIn", true);
       localStorage.setItem("role", checkLogin.role);
       localStorage.setItem("data", JSON.stringify(checkLogin));
+      // Store token so axios interceptor can send it with every API call
+      const authToken =
+        res.data?.token ??
+        checkLogin?.token ??
+        res.data?.accessToken ??
+        res.data?.jwt;
+      if (authToken) localStorage.setItem("token", authToken);
 
       return {
         checkLogin,
@@ -67,6 +74,15 @@ export const googleLogin = createAsyncThunk(
         token,
         userInfo,
       });
+      // Store token so axios interceptor can send it with every API call (fixes 401)
+      // Backend must return one of these in the login response; otherwise 401 will continue
+      const authToken =
+        res.data?.token ||
+        res.data?.user?.token ||
+        res.data?.accessToken ||
+        res.data?.jwt ||
+        res.data?.data?.token;
+      if (authToken) localStorage.setItem("token", authToken);
       return res.data;
     } catch (error) {
       return rejectWithValue(error.response?.data || { message: "Google login failed" });
@@ -265,7 +281,7 @@ const authSlice = createSlice({
           localStorage.setItem("data", JSON.stringify(action.payload.checkLogin));
         }
       })
-      // Login and Signup with GFoogle success case
+      // Login and Signup with Google success case
       .addCase(googleLogin.fulfilled, (state, action) => {
         if (action.payload.success) {
           const user = action.payload.user;
@@ -275,7 +291,8 @@ const authSlice = createSlice({
           localStorage.setItem("isLoggedIn", true);
           localStorage.setItem("role", user.role || "Student");
           localStorage.setItem("data", JSON.stringify(user));
-          console.log(action?.payload)
+          // So axios sends Bearer token on every API call (fixes 401 after Google login)
+          if (user?.token) localStorage.setItem("token", user.token);
         }
       })
       // Logout success case
@@ -283,9 +300,10 @@ const authSlice = createSlice({
         state.isLoggedIn = false;
         state.role = "";
         state.data = {};
-         localStorage.removeItem("isLoggedIn");
-         localStorage.removeItem("role");
-         localStorage.removeItem("data");
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("role");
+        localStorage.removeItem("data");
+        localStorage.removeItem("token");
       })
       // User data fetch
       .addCase(GetUserData.fulfilled, (state, action) => {
