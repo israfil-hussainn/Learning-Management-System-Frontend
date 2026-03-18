@@ -4,7 +4,15 @@ import axiosInstance from "../../Helpers/axiosInstance";
 
 const initialState = {
   reviewData: [],
-  data: JSON.parse(localStorage.getItem("data")) || {},
+  data: (() => {
+    try {
+      const raw = localStorage.getItem("data");
+      if (!raw || raw === "undefined" || raw === "null") return {};
+      return JSON.parse(raw);
+    } catch {
+      return {};
+    }
+  })(),
 };
 
 // -------------------- Add Reviews ----------------

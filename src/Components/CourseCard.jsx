@@ -40,7 +40,7 @@ function CourseCard({ data }) {
 
   // Card contains:
   return (
-    <div className="w-[22rem] shadow-xl rounded-2xl overflow-hidden bg-white text-gray-900 group hover:shadow-2xl hover:scale-105 transition-transform duration-300">
+    <div className="w-[22rem] shadow-xl rounded-2xl overflow-hidden bg-white/95 dark:bg-slate-900/95 text-gray-900 dark:text-slate-100 border border-white/10 dark:border-slate-700/60 group hover:shadow-2xl hover:scale-105 transition-transform duration-300">
       {/* -------------------- Image Section -------------------- */}
       <div className="relative w-full aspect-w-16 aspect-h-9 overflow-hidden rounded-t-2xl">
         <img
@@ -48,25 +48,25 @@ function CourseCard({ data }) {
           src={data?.avatar?.secure_url} // course thumbnail from backend
           alt="course thumbnail"
         />
-        <span className="absolute top-3 left-3 bg-indigo-600 text-white font-semibold px-3 py-1 rounded-lg shadow-md text-sm">
+        <span className="absolute top-3 left-3 bg-indigo-600/95 text-white font-semibold px-3 py-1 rounded-lg shadow-md text-sm backdrop-blur">
           {data?.courseType}
         </span>
       </div>
 
       {/* -------------------- Info Section -------------------- */}
-      <div className="p-5 flex flex-col justify-between bg-gray-50">
+      <div className="p-5 flex flex-col justify-between bg-gradient-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950">
         <div>
-          <h2 className="text-xl font-bold text-gray-900 truncate">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-slate-100 truncate">
             {data?.courseName}
           </h2>
 
           {/* Price */}
           <div className="mt-3">
-            <p className="text-sm text-gray-500">Course Price</p>
+            <p className="text-sm text-gray-500 dark:text-slate-400">Course Price</p>
             <div className="flex items-baseline gap-2">
               {/* Show original price (cut-through) if available */}
               {data?.originalPrice && (
-                <span className="text-gray-400 line-through text-sm">
+                <span className="text-gray-400 dark:text-slate-500 line-through text-sm">
                   ₹{data?.originalPrice}
                 </span>
               )}
@@ -79,11 +79,11 @@ function CourseCard({ data }) {
 
           {/* Dates */}
           <div className="flex gap-3 mt-3">
-            <p className="px-3 py-1 text-xs font-medium bg-gray-200 text-gray-700 rounded-lg">
+            <p className="px-3 py-1 text-xs font-medium bg-gray-200 dark:bg-slate-800 text-gray-700 dark:text-slate-200 rounded-lg">
               <span className="font-semibold text-indigo-600">Start:</span>{" "}
               {formatDate(data?.startDate)}
             </p>
-            <p className="px-3 py-1 text-xs font-medium bg-gray-200 text-gray-700 rounded-lg">
+            <p className="px-3 py-1 text-xs font-medium bg-gray-200 dark:bg-slate-800 text-gray-700 dark:text-slate-200 rounded-lg">
               <span className="font-semibold text-red-500">End:</span>{" "}
               {formatDate(data?.endDate)}
             </p>
@@ -98,7 +98,7 @@ function CourseCard({ data }) {
               onClick={() =>
                 navigate(`/home/courses/view/${data._id}`)
               }
-              className="mt-4 w-full py-3 bg-green-600 text-white font-bold rounded-xl shadow-md hover:shadow-lg hover:scale-[1.02] transition-transform duration-300"
+              className="mt-4 w-full py-3 bg-emerald-600 text-white font-bold rounded-xl shadow-md hover:shadow-lg hover:scale-[1.02] transition-transform duration-300"
             >
               Study Now
             </button>
@@ -118,7 +118,7 @@ function CourseCard({ data }) {
         {/* -------------------- Admin Only Buttons -------------------- */}
         {role === "Admin" && (
           <div className="flex gap-3">
-            <button className="mt-4 w-full py-3 bg-blue-700 text-white font-bold rounded-xl shadow-md hover:shadow-lg hover:scale-[1.02] transition-transform duration-300"
+            <button className="mt-4 w-full py-3 bg-indigo-700 text-white font-bold rounded-xl shadow-md hover:shadow-lg hover:scale-[1.02] transition-transform duration-300"
             onClick={() =>
                 navigate(`/home/admin/update-course/${data._id}`)
               }>

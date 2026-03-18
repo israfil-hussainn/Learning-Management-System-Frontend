@@ -16,6 +16,7 @@ import AdminDash from "./Pages/Dashboard/AdminDash";
 import ChangeEmail from "./Pages/User/ChangeEmail";
 import ForgotPassword from "./Pages/User/ForgotPassword";
 import ResetPassword from "./Pages/User/ResetPassword";
+import VerifyEmail from "./Pages/User/VerifyEmail";
 import OfficialSignup from "./Pages/Dashboard/OfficialSignup";
 import PaymentSuccess from "./Pages/Payment/PaymentSuccess";
 import PaymentFailed from "./Pages/Payment/PaymentFailed";
@@ -27,17 +28,19 @@ import LecturesAllInfo from "./Pages/Course/LecturesAllInfo";
 import LectureUpdate from "./Pages/Course/updateLectures";
 import ViewLecture from "./Pages/Course/ViewLecture";
 import PostDoubt from "./Pages/Doubt/PostDoubt";
-import { Route, Routes, useParams } from "react-router-dom";
+import UserSearch from "./Pages/Dashboard/UserSearch";
+import { Route, Routes } from "react-router-dom";
 import "./App.css";
 
 function App() {
-  const { id, courseId, subjectId } = useParams();
   return (
     <>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/contact-us" element={<Contactus />} />
         <Route path="/about-us" element={<Aboutus />} />
+
+        <Route path="/verify-email/:token" element={<VerifyEmail />} />
 
         <Route element={<RedirectIfLoggedIn />}>
         <Route path="/signup" element={<Signup />} />
@@ -67,6 +70,7 @@ function App() {
           <Route path="/home/admin/update-course/:courseId" element={<UpdateCourse/>}/>
           <Route path="/home/admin/dashboard" element={<AdminDash/>}/>
           <Route path="/home/admin/official-signup" element={<OfficialSignup/>}/>
+          <Route path="/home/admin/user-search" element={<UserSearch/>}/>
           <Route path="/home/courses/view/:courseId/:subjectId/add-lecture" element={<AddLectres/>}/>
           <Route path="/home/courses/view/:courseId/:subjectId/:lectureId/update-lecture" element={<LectureUpdate />}/>
         </Route>

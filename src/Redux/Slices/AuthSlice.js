@@ -4,10 +4,33 @@ import axiosInstance from "../../Helpers/axiosInstance";
 
 // -------------------- Initial State --------------------
 
+const safeJsonParse = (value, fallback) => {
+  try {
+    if (value === null || value === undefined) return fallback;
+    if (value === "undefined" || value === "null" || value === "") return fallback;
+    return JSON.parse(value);
+  } catch {
+    return fallback;
+  }
+};
+
+const safeSetJson = (key, value) => {
+  try {
+    const json = JSON.stringify(value);
+    if (json === undefined) {
+      localStorage.removeItem(key);
+    } else {
+      localStorage.setItem(key, json);
+    }
+  } catch {
+    // ignore storage errors
+  }
+};
+
 const initialState = {
-  isLoggedIn: JSON.parse(localStorage.getItem("isLoggedIn")) || false,
+  isLoggedIn: safeJsonParse(localStorage.getItem("isLoggedIn"), false) || false,
   role: localStorage.getItem("role") || "",
-  data: JSON.parse(localStorage.getItem("data")) || {},
+  data: safeJsonParse(localStorage.getItem("data"), {}),
 };
 
 // -------------------- Signup --------------------
@@ -17,19 +40,24 @@ export const createAccount = createAsyncThunk(
   async (data, { rejectWithValue }) => {
     try {
       const res = await axiosInstance.post("user/signup", data);
-      // Persist token immediately after signup so protected routes work
-      const authToken =
-        res.data?.token ??
-        res.data?.user?.token ??
-        res.data?.accessToken ??
-        res.data?.jwt;
-      if (authToken) {
-        localStorage.setItem("token", authToken);
+
+      // If backend requires email verification, don't persist auth token yet
+      if (!res.data?.verificationRequired) {
+        const authToken =
+          res.data?.token ??
+          res.data?.user?.token ??
+          res.data?.accessToken ??
+          res.data?.jwt;
+        if (authToken) {
+          localStorage.setItem("token", authToken);
+        }
       }
+
       return {
         newUser: res.data.user,
-        message: res.data.message, 
-        success: res.data.success, 
+        message: res.data.message,
+        success: res.data.success,
+        verificationRequired: !!res.data?.verificationRequired,
       };
     } catch (error) {
       toast.error(error?.response?.data?.message || "Failed to create account");
@@ -52,7 +80,7 @@ export const login = createAsyncThunk(
       // Login successful to localStorage me user data save
       localStorage.setItem("isLoggedIn", true);
       localStorage.setItem("role", checkLogin.role);
-      localStorage.setItem("data", JSON.stringify(checkLogin));
+      safeSetJson("data", checkLogin);
       // Store token so axios interceptor can send it with every API call
       const authToken =
         res.data?.token ??
@@ -109,7 +137,7 @@ export const logout = createAsyncThunk(
       const res = await axiosInstance.post("user/logout");
       toast.success(res.data.message);
       localStorage.clear();
-      return { message: res.data.message };
+      return { success: res.data?.success ?? true, message: res.data.message };
     } catch (error) {
       toast.error(error?.response?.data?.message || "Logout failed");
       return rejectWithValue(error.response.data);
@@ -237,6 +265,38 @@ export const DeleteAccount = createAsyncThunk(
   }
 );
 
+// -------------------- Verify Email --------------------
+
+export const verifyEmail = createAsyncThunk(
+  "/auth/verify-email",
+  async (token, { rejectWithValue }) => {
+    try {
+      const res = await axiosInstance.get(`/user/verify-email/${token}`);
+
+      const authToken =
+        res.data?.token ??
+        res.data?.user?.token ??
+        res.data?.accessToken ??
+        res.data?.jwt;
+
+      if (authToken) {
+        localStorage.setItem("token", authToken);
+        localStorage.setItem("isLoggedIn", true);
+        localStorage.setItem("role", res.data?.user?.role || "Student");
+        safeSetJson("data", res.data?.user || {});
+      }
+
+      return res.data;
+    } catch (error) {
+      const message =
+        error?.response?.data?.message ||
+        error.message ||
+        "Email verification failed";
+      return rejectWithValue({ message });
+    }
+  }
+);
+
 // -------------------- Official Signup --------------------
 
 export const OfficialSignup = createAsyncThunk(
@@ -268,16 +328,24 @@ const authSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
-      // Signup ke baad bhi user ko login karna hai
+      // Signup: email verification may be required
       .addCase(createAccount.fulfilled, (state, action) => {
-        if (action.payload.success) {
+        if (action.payload.success && !action.payload.verificationRequired) {
           state.isLoggedIn = true;
           state.role = action.payload.newUser.role;
           state.data = action.payload.newUser;
-          // Keep Redux state and localStorage in sync, including token
           localStorage.setItem("isLoggedIn", true);
           localStorage.setItem("role", action.payload.newUser.role);
-          localStorage.setItem("data", JSON.stringify(action.payload.newUser));
+          safeSetJson("data", action.payload.newUser);
+        }
+      })
+      // Verify email success case
+      .addCase(verifyEmail.fulfilled, (state, action) => {
+        if (action.payload?.success) {
+          const user = action.payload.user;
+          state.isLoggedIn = true;
+          state.role = user?.role || "Student";
+          state.data = user || {};
         }
       })
       // Login success case
@@ -288,7 +356,7 @@ const authSlice = createSlice({
           state.data = action.payload.checkLogin;
           localStorage.setItem("isLoggedIn", true);
           localStorage.setItem("role", action.payload.checkLogin.role);
-          localStorage.setItem("data", JSON.stringify(action.payload.checkLogin));
+          safeSetJson("data", action.payload.checkLogin);
         }
       })
       // Login and Signup with Google success case
@@ -300,7 +368,7 @@ const authSlice = createSlice({
           state.data = user;
           localStorage.setItem("isLoggedIn", true);
           localStorage.setItem("role", user.role || "Student");
-          localStorage.setItem("data", JSON.stringify(user));
+          safeSetJson("data", user);
           // So axios sends Bearer token on every API call (fixes 401 after Google login)
           if (user?.token) localStorage.setItem("token", user.token);
         }
@@ -319,7 +387,7 @@ const authSlice = createSlice({
       .addCase(GetUserData.fulfilled, (state, action) => {
         const userData = action.payload;
         state.data = userData;
-        localStorage.setItem("data", JSON.stringify(userData));
+        safeSetJson("data", userData);
       })
       // Profile update
       .addCase(UpdateUser.fulfilled, (state, action) => {
@@ -327,7 +395,7 @@ const authSlice = createSlice({
         state.data = updatedUser;
         localStorage.setItem("isLoggedIn", true);
         localStorage.setItem("role", updatedUser.role);
-        localStorage.setItem("data", JSON.stringify(updatedUser));
+        safeSetJson("data", updatedUser);
       })
       // Email update
       .addCase(UpdateEmail.fulfilled, (state, action) => {
@@ -335,7 +403,7 @@ const authSlice = createSlice({
         state.data = updatedEmail;
         localStorage.setItem("isLoggedIn", true);
         localStorage.setItem("role", updatedEmail.role);
-        localStorage.setItem("data", JSON.stringify(updatedEmail));
+        safeSetJson("data", updatedEmail);
         toast.success("Email Changed Successfully");
       })
       // Password update
@@ -344,7 +412,7 @@ const authSlice = createSlice({
         state.data = updatedPassword;
         localStorage.setItem("isLoggedIn", true);
         localStorage.setItem("role", updatedPassword.role);
-        localStorage.setItem("data", JSON.stringify(updatedPassword));
+        safeSetJson("data", updatedPassword);
         toast.success("Password Changed Successfully");
       })
       // Account delete

@@ -2,21 +2,44 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import toast from "react-hot-toast";
 import axiosInstance from "../../Helpers/axiosInstance";
 
+const safeSetJson = (key, value) => {
+  try {
+    const json = JSON.stringify(value);
+    if (json === undefined) {
+      localStorage.removeItem(key);
+    } else {
+      localStorage.setItem(key, json);
+    }
+  } catch {
+    // ignore storage errors
+  }
+};
+
 // -------------------- Initial State --------------------
 const initialState = {
   courseData: [],
   subjects: [],
   TeacherData: [],
   singleCourse: null,
-  data: JSON.parse(localStorage.getItem("data")) || {},
+  data: (() => {
+    try {
+      const raw = localStorage.getItem("data");
+      if (!raw || raw === "undefined" || raw === "null") return {};
+      return JSON.parse(raw);
+    } catch {
+      return {};
+    }
+  })(),
 };
 
 // -------------------- Get All Courses --------------------
 export const getAllCourses = createAsyncThunk(
   "/course/get",
-  async (_, { rejectWithValue }) => {
+  async (params = {}, { rejectWithValue }) => {
     try {
-      const response = axiosInstance.get("/courses/viewCourse");
+      const response = axiosInstance.get("/courses/viewCourse", {
+        params: params && typeof params === "object" ? params : {},
+      });
       toast.promise(response, {
         loading: "Loading Courses Data...",
       });
@@ -309,7 +332,7 @@ const courseSlice = createSlice({
       //For update course
       .addCase(updateCourse.fulfilled, (state, action) => {
         const updatedCourse = action.payload;
-        localStorage.setItem("data", JSON.stringify(updatedCourse));
+        safeSetJson("data", updatedCourse);
         state.course = updatedCourse;
       })
       //For Fetch All course related
@@ -321,7 +344,7 @@ const courseSlice = createSlice({
       // When user-specific courses are fetched
       .addCase(GetUserCourse.fulfilled, (state, action) => {
         const userCourse = action.payload.courses;
-        localStorage.setItem("data", JSON.stringify(userCourse)); // save in localStorage
+        safeSetJson("data", userCourse); // save in localStorage
         state.courses = userCourse;
       })
       // When a course is deleted successfully
@@ -341,13 +364,13 @@ const courseSlice = createSlice({
       //For Add Lectures in Subjects
       .addCase(AddLecturesInfo.fulfilled, (state, action) => {
         const AllInfo = action.payload;
-        localStorage.setItem("data", JSON.stringify(AllInfo));
+        safeSetJson("data", AllInfo);
         state.newLectureItem = AllInfo;
       })
       //For Update Lectures in Subjects
       .addCase(UpdateLecturesInfo.fulfilled, (state, action) => {
         const updateInfo = action.payload;
-        localStorage.setItem("data", JSON.stringify(updateInfo));
+        safeSetJson("data", updateInfo);
         state.updatedLecture = updateInfo;
       })
       //For delete lectures in Subjects
@@ -363,7 +386,7 @@ const courseSlice = createSlice({
       //For Add Subjects
       .addCase(AddSubjects.fulfilled, (state, action) => {
         const AddSub = action.payload;
-        localStorage.setItem("data", JSON.stringify(AddSub));
+        safeSetJson("data", AddSub);
         state.newSubject = AddSub;
       })
       //For Update Subject
@@ -388,7 +411,6 @@ const courseSlice = createSlice({
             if (action.payload) {
               state.TeacherData = action.payload;
             }
-            console.log(action?.payload)
           })
 
       

@@ -5,7 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { OfficialSignup as OfficialAccountSignup } from "../../Redux/Slices/AuthSlice";
 import toast from "react-hot-toast";
-import { ArrowLeft } from "lucide-react"; 
+import { ArrowLeft, UserPlus, Shield, GraduationCap, Mail } from "lucide-react"; 
 function OfficialSignup() {
   const [showPassword, setShowPassword] = useState(false);
 
@@ -73,122 +73,193 @@ function OfficialSignup() {
   }
   return (
     <AdminHomeLayout>
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-900 via-slate-900 to-black px-6">
-        <div className="max-w-2xl  w-full bg-white/5 backdrop-blur-sm rounded-xl shadow-2xl overflow-hidden r">
-
-          {/* RIGHT SIDE (Form design only) */}
-          <div className="p-6 bg-white ">
-            <form onSubmit={createAccountofficial} className="max-w-md mx-auto">
-              <h3 className="text-slate-900 text-2xl font-bold">
-                Create Officials account
-              </h3>
-              <p className="mt-2 text-sm text-slate-500">
-                Fill in the details to get started.
-              </p>
-
-              <div className="mt-4">
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-slate-800"
-                >
-                  Full Name
-                </label>
-                <input
-                  name="name"
-                  id="name"
-                  type="text"
-                  className="mt-2 w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-4 focus:ring-emerald-100/50 transition text-black"
-                  placeholder="Enter Your name"
-                  autoComplete="off"
-                  onChange={handleUserInput}
-                  value={signupData.name}
-                />
+      <div className="min-h-screen bg-slate-950 px-4 sm:px-6 py-6 sm:py-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
+            
+            {/* Left Side - Header & Info */}
+            <div className="space-y-4 sm:space-y-6">
+              {/* Header */}
+              <div className="text-center lg:text-left">
+                <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl sm:rounded-3xl flex items-center justify-center mx-auto lg:mx-0 mb-4 sm:mb-6 shadow-xl">
+                  <UserPlus className="text-white" size={32} />
+                </div>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2 sm:mb-3">
+                  Create Official Account
+                </h1>
+                <p className="text-slate-400 text-base sm:text-lg">
+                  Add new administrators or teachers to your learning management platform with proper access privileges.
+                </p>
               </div>
 
-              <div className="mt-3">
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-slate-800"
-                >
-                  Email
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  autoComplete="off"
-                  className="mt-2 w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-4 focus:ring-emerald-100/50 transition text-black"
-                  placeholder="you@example.com"
-                  onChange={handleUserInput}
-                value={signupData.email}
-                />
-              </div>
+              {/* Feature Cards */}
+              <div className="space-y-3 sm:space-y-4">
+                <div className="bg-slate-900/50 rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-slate-800">
+                  <div className="flex items-center gap-3 sm:gap-4">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-600/20 rounded-lg sm:rounded-xl flex items-center justify-center">
+                      <Shield className="text-blue-400" size={20} />
+                    </div>
+                    <div>
+                      <h3 className="text-white font-semibold text-sm sm:mb-1">Admin Access</h3>
+                      <p className="text-slate-400 text-xs sm:text-sm">Full platform control</p>
+                    </div>
+                  </div>
+                </div>
 
-              <div className="mt-3">
-                <label
-                  htmlFor="password"
-                  className="block text-sm font-medium text-slate-800"
-                >
-                  Password
-                </label>
-                <div className="relative">
-                  <input
-                    id="password"
-                    name="password"
-                    type={showPassword ? "text" : "password"}
-                    className="mt-2 w-full px-4 py-3 rounded-lg border border-slate-200 
-                                 focus:outline-none focus:ring-4 focus:ring-emerald-100/50 
-                                 transition text-black pr-10"
-                    placeholder="Create a password"
-                    onChange={handleUserInput}
-                  value={signupData.password}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-3 flex text-xl items-center text-slate-500"
-                  >
-                    {showPassword ? <FaEye /> : <FaEyeSlash />}
-                  </button>
+                <div className="bg-slate-900/50 rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-slate-800">
+                  <div className="flex items-center gap-3 sm:gap-4">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-600/20 rounded-lg sm:rounded-xl flex items-center justify-center">
+                      <GraduationCap className="text-green-400" size={20} />
+                    </div>
+                    <div>
+                      <h3 className="text-white font-semibold text-sm sm:mb-1">Teacher Access</h3>
+                      <p className="text-slate-400 text-xs sm:text-sm">Course management</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-slate-900/50 rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-slate-800">
+                  <div className="flex items-center gap-3 sm:gap-4">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-purple-600/20 rounded-lg sm:rounded-xl flex items-center justify-center">
+                      <Mail className="text-purple-400" size={20} />
+                    </div>
+                    <div>
+                      <h3 className="text-white font-semibold text-sm sm:mb-1">Email Notifications</h3>
+                      <p className="text-slate-400 text-xs sm:text-sm">Automatic updates</p>
+                    </div>
+                  </div>
                 </div>
               </div>
+            </div>
 
-              <div className="mt-3">
-                <label
-                  htmlFor="role"
-                  className="block text-sm font-medium text-slate-800"
+            {/* Right Side - Form */}
+            <div className="bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 p-8">
+              <form onSubmit={createAccountofficial} className="space-y-6">
+                <h2 className="text-2xl font-bold text-white mb-6 text-center">
+                  Account Information
+                </h2>
+
+                {/* Name Field */}
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium text-slate-300 mb-2"
+                  >
+                    Full Name
+                  </label>
+                  <div className="relative">
+                    <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                      <UserPlus className="text-slate-500" size={18} />
+                    </div>
+                    <input
+                      name="name"
+                      id="name"
+                      type="text"
+                      className="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                      placeholder="Enter full name"
+                      autoComplete="off"
+                      onChange={handleUserInput}
+                      value={signupData.name}
+                    />
+                  </div>
+                </div>
+
+                {/* Email Field */}
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-slate-300 mb-2"
+                  >
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                      <Mail className="text-slate-500" size={18} />
+                    </div>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autoComplete="off"
+                      className="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                      placeholder="you@example.com"
+                      onChange={handleUserInput}
+                      value={signupData.email}
+                    />
+                  </div>
+                </div>
+
+                {/* Password Field */}
+                <div>
+                  <label
+                    htmlFor="password"
+                    className="block text-sm font-medium text-slate-300 mb-2"
+                  >
+                    Password
+                  </label>
+                  <div className="relative">
+                    <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                      <UserPlus className="text-slate-500" size={18} />
+                    </div>
+                    <input
+                      id="password"
+                      name="password"
+                      type={showPassword ? "text" : "password"}
+                      className="w-full pl-10 pr-12 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                      placeholder="Create a strong password"
+                      onChange={handleUserInput}
+                      value={signupData.password}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-300 transition-colors"
+                    >
+                      {showPassword ? <FaEye /> : <FaEyeSlash />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Role Field */}
+                <div>
+                  <label
+                    htmlFor="role"
+                    className="block text-sm font-medium text-slate-300 mb-2"
+                  >
+                    Account Role
+                  </label>
+                  <div className="relative">
+                    <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                      {signupData.role === "Admin" ? (
+                        <Shield className="text-slate-500" size={18} />
+                      ) : (
+                        <GraduationCap className="text-slate-500" size={18} />
+                      )}
+                    </div>
+                    <select
+                      id="role"
+                      name="role"
+                      onChange={handleUserInput}
+                      value={signupData.role}
+                      className="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all appearance-none cursor-pointer"
+                    >
+                      <option value="select">Select Role</option>
+                      <option value="Admin">Admin</option>
+                      <option value="Teacher">Teacher</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  className="w-full py-3 px-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-100 transition-all duration-200 flex items-center justify-center gap-2"
                 >
-                  Role
-                </label>
-                <select
-                  id="role"
-                  name="role"
-                  onChange={handleUserInput}
-                  value={signupData.role}
-                  className="mt-2 w-full px-4 py-3 rounded-lg border border-slate-200 
-               focus:outline-none focus:ring-4 focus:ring-emerald-100/50 
-               transition text-black"
-                >
-                  <option value="select">Select</option>
-                  <option value="Admin">Admin</option>
-                  <option value="Teacher">Teacher</option>
-                </select>
-              </div>
-
-              <button
-                type="submit"
-                className="mt-4 w-full inline-flex items-center justify-center gap-3 rounded-lg px-4 py-3 bg-gradient-to-r from-emerald-400 to-emerald-600 shadow-md text-slate-900 font-semibold hover:scale-[1.01] active:scale-100 transition"
-              >
-                Create account
-              </button>
-
-              <div className="mt-2 text-center text-sm text-slate-500">
-                Already have an account?{" "}
-                <Link className="text-blue-600" to="/login">
-                  Login
-                </Link>
-              </div>
-            </form>
+                  <UserPlus className="w-5 h-5" />
+                  Create Official Account
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </div>

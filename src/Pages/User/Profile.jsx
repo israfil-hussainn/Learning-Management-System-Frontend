@@ -30,6 +30,7 @@ function Profile() {
   const isLoggedIn = useSelector((state) => state?.auth?.isLoggedIn);
 
   const [isEditing, setIsEditing] = useState(false);
+  const [showImageModal, setShowImageModal] = useState(false);
   const [formData, setFormData] = useState({
     name: userData?.name || "",
     mobileNumber: userData?.mobileNumber || "",
@@ -90,17 +91,17 @@ function Profile() {
   function renderSection() {
     if (activeSection === "profile") {
       return (
-        <div className="bg-gray-800/50 rounded-2xl p-6 border border-gray-700 shadow-2xl">
+        <div className="bg-slate-900/50 rounded-2xl p-6 border border-slate-800 shadow-2xl">
           <div className="flex justify-between">
             <h3 className="text-2xl font-bold flex items-center gap-2 mb-6 text-white/70">
-              <FaUser className="text-indigo-400" /> Personal Information
+              <FaUser className="text-blue-400" /> Personal Information
             </h3>
             <button
               className={`w-18 h-8 text-center rounded-lg font-semibold cursor-pointer active:scale-95 transition
     ${
       isEditing
         ? "bg-green-500 hover:bg-green-600 text-white" // Save mode
-        : "bg-gray-600 hover:bg-gray-700 text-white" // Edit mode
+        : "bg-slate-600 hover:bg-slate-700 text-white" // Edit mode
     }`}
               onClick={() => {
                 if (isEditing) handleSave();
@@ -113,16 +114,16 @@ function Profile() {
           <form onSubmit={(e) => e.preventDefault()}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="text-gray-400 text-sm">Full Name</label>
-                <div className="px-4 py-3 bg-gray-700/30 rounded-xl flex items-center gap-2 text-white">
-                  <FaUser className="text-indigo-400" />
+                <label className="text-slate-400 text-sm">Full Name</label>
+                <div className="px-4 py-3 bg-slate-800/30 rounded-xl flex items-center gap-2 text-white">
+                  <FaUser className="text-blue-400" />
                   {isEditing ? (
                     <input
                       type="text"
                       name="name"
                       value={formData.name}
                       onChange={handleUserInput}
-                      className="ml-2 bg-gray-800/80 text-white px-2 py-1 rounded-md outline-none w-full"
+                      className="ml-2 bg-slate-800/80 text-white px-2 py-1 rounded-md outline-none w-full"
                     />
                   ) : (
                     <span className="ml-2">
@@ -133,24 +134,24 @@ function Profile() {
               </div>
 
               <div>
-                <label className="text-gray-400 text-sm">Email</label>
-                <div className="px-4 py-3 bg-gray-700/30 rounded-xl flex items-center gap-2 text-white">
-                  <FaEnvelope className="text-indigo-400" />{" "}
+                <label className="text-slate-400 text-sm">Email</label>
+                <div className="px-4 py-3 bg-slate-800/30 rounded-xl flex items-center gap-2 text-white">
+                  <FaEnvelope className="text-blue-400" />{" "}
                   {userData?.email || "Not provided"}
                 </div>
               </div>
 
               <div>
-                <label className="text-gray-400 text-sm">Mobile</label>
-                <div className="px-4 py-3 bg-gray-700/30 rounded-xl flex items-center gap-2 text-white">
-                  <FaPhone className="text-indigo-400" />{" "}
+                <label className="text-slate-400 text-sm">Mobile</label>
+                <div className="px-4 py-3 bg-slate-800/30 rounded-xl flex items-center gap-2 text-white">
+                  <FaPhone className="text-blue-400" />{" "}
                   {isEditing ? (
                     <input
                       type="text"
                       name="mobileNumber"
                       value={formData.mobileNumber}
                       onChange={handleUserInput}
-                      className="ml-2 bg-gray-800/80 text-white px-2 py-1 rounded-md outline-none w-full"
+                      className="ml-2 bg-slate-800/80 text-white px-2 py-1 rounded-md outline-none w-full"
                     />
                   ) : (
                     <span className="ml-2">
@@ -161,16 +162,16 @@ function Profile() {
               </div>
 
               <div>
-                <label className="text-gray-400 text-sm">Country</label>
-                <div className="px-4 py-3 bg-gray-700/30 rounded-xl flex items-center gap-2 text-white">
-                  <FaGlobe className="text-indigo-400" />{" "}
+                <label className="text-slate-400 text-sm">Country</label>
+                <div className="px-4 py-3 bg-slate-800/30 rounded-xl flex items-center gap-2 text-white">
+                  <FaGlobe className="text-blue-400" />{" "}
                   {isEditing ? (
                     <input
                       type="text"
                       name="country"
                       value={formData.country}
                       onChange={handleUserInput}
-                      className="ml-2 bg-gray-800/80 text-white px-2 py-1 rounded-md outline-none w-full"
+                      className="ml-2 bg-slate-800/80 text-white px-2 py-1 rounded-md outline-none w-full"
                     />
                   ) : (
                     <span className="ml-2">
@@ -181,15 +182,15 @@ function Profile() {
               </div>
 
               <div>
-                <label className="text-gray-400 text-sm">Gender</label>
-                <div className="px-4 py-3 bg-gray-700/30 rounded-xl flex items-center gap-2 text-white">
-                  <FaVenusMars className="text-indigo-400" />{" "}
+                <label className="text-slate-400 text-sm">Gender</label>
+                <div className="px-4 py-3 bg-slate-800/30 rounded-xl flex items-center gap-2 text-white">
+                  <FaVenusMars className="text-blue-400" />{" "}
                   {isEditing ? (
                     <select
                       name="gender"
                       value={formData.gender}
                       onChange={handleUserInput}
-                      className="ml-2 bg-gray-800/80 text-white px-2 py-1 rounded-md outline-none w-full"
+                      className="ml-2 bg-slate-800/80 text-white px-2 py-1 rounded-md outline-none w-full"
                     >
                       <option value="notPrefered">Not Prefered</option>
                       <option value="male">Male</option>
@@ -205,33 +206,33 @@ function Profile() {
               </div>
 
               <div>
-                <label className="text-gray-400 text-sm">Role</label>
-                <div className="px-4 py-3 bg-gray-700/30 rounded-xl flex items-center gap-2 text-white">
-                  <FaCriticalRole className="text-indigo-400" />{" "}
+                <label className="text-slate-400 text-sm">Role</label>
+                <div className="px-4 py-3 bg-slate-800/30 rounded-xl flex items-center gap-2 text-white">
+                  <FaCriticalRole className="text-blue-400" />{" "}
                   {userData?.role || "Not provided"}
                 </div>
               </div>
               {/* 
               <div>
-                <label className="text-gray-400 text-sm">Is Verified</label>
-                <div className="px-4 py-3 bg-gray-700/30 rounded-xl flex items-center gap-2 text-white">
-                <FaCriticalRole className="text-indigo-400"/> {" "}
+                <label className="text-slate-400 text-sm">IsVerified</label>
+                <div className="px-4 py-3 bg-slate-800/30 rounded-xl flex items-center gap-2 text-white">
+                <FaCriticalRole className="text-blue-400"/> {" "}
                   {userData?.isVerified || "Not provided"}
                 </div>
               </div> */}
 
               {isLoggedIn && role === "Teacher" && (
                 <div>
-                  <label className="text-gray-400 text-sm">Experience</label>
-                  <div className="px-4 py-3 bg-gray-700/30 rounded-xl flex items-center gap-2 text-white">
-                    <MdExpandCircleDown className="text-indigo-400" />{" "}
+                  <label className="text-slate-400 text-sm">Experience</label>
+                  <div className="px-4 py-3 bg-slate-800/30 rounded-xl flex items-center gap-2 text-white">
+                    <MdExpandCircleDown className="text-blue-400" />{" "}
                     {isEditing ? (
                       <input
                         type="text"
                         name="teacherExperience"
                         value={formData.teacherExperience}
                         onChange={handleUserInput}
-                        className="ml-2 bg-gray-800/80 text-white px-2 py-1 rounded-md outline-none w-full"
+                        className="ml-2 bg-slate-800/80 text-white px-2 py-1 rounded-md outline-none w-full"
                       />
                     ) : (
                       <span className="ml-2">
@@ -244,16 +245,16 @@ function Profile() {
 
               {isLoggedIn && role === "Teacher" && (
                 <div>
-                  <label className="text-gray-400 text-sm">Subject Teach</label>
-                  <div className="px-4 py-3 bg-gray-700/30 rounded-xl flex items-center gap-2 text-white">
-                    <FaBook className="text-indigo-400" />{" "}
+                  <label className="text-slate-400 text-sm">Subject Teach</label>
+                  <div className="px-4 py-3 bg-slate-800/30 rounded-xl flex items-center gap-2 text-white">
+                    <FaBook className="text-blue-400" />{" "}
                     {isEditing ? (
                       <input
                         type="text"
                         name="teacherSubjects"
                         value={formData.teacherSubjects}
                         onChange={handleUserInput}
-                        className="ml-2 bg-gray-800/80 text-white px-2 py-1 rounded-md outline-none w-full"
+                        className="ml-2 bg-slate-800/80 text-white px-2 py-1 rounded-md outline-none w-full"
                       />
                     ) : (
                       <span className="ml-2">
@@ -265,18 +266,18 @@ function Profile() {
               )}
               {isLoggedIn && role === "Teacher" && (
                 <div>
-                  <label className="text-gray-400 text-sm">
+                  <label className="text-slate-400 text-sm">
                     Educational Biodata
                   </label>
-                  <div className="px-2 py-2 bg-gray-700/30 rounded-xl flex items-center gap-2 w-3xl text-white">
-                    <FaBook className="text-indigo-400" />{" "}
+                  <div className="px-2 py-2 bg-slate-800/30 rounded-xl flex items-center gap-2 w-3xl text-white">
+                    <FaBook className="text-blue-400" />{" "}
                     {isEditing ? (
                       <textarea
                         value={formData.teacherBio}
                         onChange={handleUserInput}
                         name="teacherBio"
                         id="teacherBio"
-                        className="ml-2 bg-gray-800/80 text-white  rounded-md outline-none w-full p-3  h-50"
+                        className="ml-2 bg-slate-800/80 text-white  rounded-md outline-none w-full p-3  h-50"
                       ></textarea>
                     ) : (
                       <span className="ml-2 h-auto">
@@ -301,14 +302,14 @@ function Profile() {
 
   return (
     <HomeLayout>
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 py-8 px-4">
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-950 to-black py-8 px-4">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent pb-2">
+            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent pb-2">
               Profile Settings
             </h1>
-            <p className="text-gray-400 mt-2">
+            <p className="text-slate-400 mt-2">
               Manage your account settings and preferences
             </p>
           </div>
@@ -316,19 +317,19 @@ function Profile() {
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
             {/* Sidebar */}
             <div className="lg:col-span-1">
-              <div className="bg-gray-800/50 rounded-2xl p-6 border border-gray-700 shadow-2xl text-center">
+              <div className="bg-slate-900/50 rounded-2xl p-6 border border-slate-800 shadow-2xl text-center">
                 <div className="relative inline-block w-24 h-24">
                   {isEditing ? (
                     formData.previewImage ? (
                       <img
-                        className="w-24 h-24 rounded-full border-3 border-indigo-500 shadow-xl object-cover"
+                        className="w-24 h-24 rounded-full border-3 border-blue-500 shadow-xl object-cover"
                         src={formData.previewImage}
                         alt="Preview"
                       />
                     ) : (
                       <label
                         htmlFor="avatarUpload"
-                        className="absolute inset-0 flex flex-col items-center justify-center bg-black rounded-full transition-opacity duration-300 cursor-pointer border-2 border-white scale-110"
+                        className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-blue-600 to-purple-600 rounded-full transition-opacity duration-300 cursor-pointer border-2 border-white scale-110"
                       >
                         <FaCamera className="text-white text-2xl mb-1" />
                         <span className="text-white font-bold text-sm scale-95">
@@ -348,22 +349,23 @@ function Profile() {
                     <img
                       src={userData.avatar.secure_url}
                       alt="Profile"
-                      className="w-24 h-24 rounded-full border-3 border-indigo-500 shadow-xl object-cover scale-110"
+                      className="w-24 h-24 rounded-full border-3 border-blue-500 shadow-xl object-cover scale-110 cursor-pointer hover:scale-125 transition-transform"
+                      onClick={() => setShowImageModal(true)}
                     />
                   ) : (
-                    <FaUserCircle className="w-24 h-24 text-gray-400" />
+                    <FaUserCircle className="w-24 h-24 text-slate-400" />
                   )}
                 </div>
 
                 <h2 className="text-xl font-bold mt-4 text-white/80">
                   {userData?.name}
                 </h2>
-                <p className="text-indigo-400 text-sm">{userData?.role}</p>
-                <p className="text-gray-400 text-sm truncate">
+                <p className="text-blue-400 text-sm">{userData?.role}</p>
+                <p className="text-slate-400 text-sm truncate">
                   {userData?.email}
                 </p>
                 {isLoggedIn && role === "Teacher" && (
-                  <p className="text-gray-200 text-sm font-semibold truncate bg-red-300/20 mt-2 w-1/2 mx-auto rounded-md flex justify-center items-center gap-2 outline-1 outline-amber-700">
+                  <p className="text-green-400 text-sm font-semibold truncate bg-green-500/20 mt-2 w-1/2 mx-auto rounded-md flex justify-center items-center gap-2 outline-1 outline-green-700">
                     <IoMdCheckmarkCircleOutline /> {userData?.isVerified}
                   </p>
                 )}
@@ -372,8 +374,8 @@ function Profile() {
                     onClick={() => setActiveSection("profile")}
                     className={`w-full px-4 py-3 rounded-xl transition ${
                       activeSection === "profile"
-                        ? "bg-indigo-600 text-white"
-                        : "text-gray-300 hover:bg-gray-700/50"
+                        ? "bg-blue-600 text-white"
+                        : "text-slate-300 hover:bg-slate-700/50"
                     }`}
                   >
                     Profile Settings
@@ -382,8 +384,8 @@ function Profile() {
                     onClick={() => setActiveSection("password")}
                     className={`w-full px-4 py-3 rounded-xl transition ${
                       activeSection === "password"
-                        ? "bg-indigo-600 text-white"
-                        : "text-gray-300 hover:bg-gray-700/50"
+                        ? "bg-blue-600 text-white"
+                        : "text-slate-300 hover:bg-slate-700/50"
                     }`}
                   >
                     Change Password
@@ -392,8 +394,8 @@ function Profile() {
                     onClick={() => setActiveSection("email")}
                     className={`w-full px-4 py-3 rounded-xl transition ${
                       activeSection === "email"
-                        ? "bg-indigo-600 text-white"
-                        : "text-gray-300 hover:bg-gray-700/50"
+                        ? "bg-blue-600 text-white"
+                        : "text-slate-300 hover:bg-slate-700/50"
                     }`}
                   >
                     Change Email
@@ -402,8 +404,8 @@ function Profile() {
                     onClick={() => setActiveSection("delete")}
                     className={`w-full px-4 py-3 rounded-xl transition ${
                       activeSection === "delete"
-                        ? "bg-indigo-600 text-white"
-                        : "text-gray-300 hover:bg-gray-700/50"
+                        ? "bg-blue-600 text-white"
+                        : "text-slate-300 hover:bg-slate-700/50"
                     }`}
                   >
                     Delete Account
@@ -417,6 +419,30 @@ function Profile() {
           </div>
         </div>
       </div>
+
+      {/* Image Modal */}
+      {showImageModal && (
+        <div 
+          className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+          onClick={() => setShowImageModal(false)}
+        >
+          <div className="relative max-w-2xl max-h-[80vh]">
+            <img
+              src={userData?.avatar?.secure_url}
+              alt="Profile Full Size"
+              className="w-full h-full object-contain rounded-lg"
+            />
+            <button
+              className="absolute top-4 right-4 text-white bg-black/50 rounded-full p-2 hover:bg-black/70 transition-colors"
+              onClick={() => setShowImageModal(false)}
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      )}
     </HomeLayout>
   );
 }

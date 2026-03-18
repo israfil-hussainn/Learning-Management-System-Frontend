@@ -6,7 +6,12 @@
 }
 
 
-input:-webkit-autofill {
+.light input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important; /* bg-white */
   -webkit-text-fill-color: #0f172a !important; /* text-slate-900 */
+}
+
+.dark input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px #0f172a inset !important; /* bg-slate-900 */
+  -webkit-text-fill-color: #f1f5f9 !important; /* text-slate-100 */
 }

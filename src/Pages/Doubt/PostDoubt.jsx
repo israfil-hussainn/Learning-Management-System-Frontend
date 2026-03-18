@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { ArrowLeft } from "lucide-react";
+
 import {
   createDoubt,
   ShowDoubt,
@@ -10,11 +10,10 @@ import {
 import HomeLayout from "../../Layouts/HomeLayout";
 import { GetUserData } from "../../Redux/Slices/AuthSlice";
 import { BsThreeDotsVertical } from "react-icons/bs";
-import { useNavigate } from "react-router-dom";
+
 
 const PostDoubt = () => {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
 
   const { doubt, loading, error } = useSelector((state) => state.doubt);
   const { data: user } = useSelector((state) => state.auth);
@@ -54,11 +53,13 @@ const PostDoubt = () => {
 
   return (
     <HomeLayout>
-      <div className="min-h-screen flex flex-col bg-gray-800">
+      <div className="min-h-screen flex flex-col bg-gradient-to-b from-slate-950 via-slate-900 to-slate-800">
         {/* Doubts list */}
-        <div className="flex-1 overflow-y-auto max-w-3xl mx-auto w-full p-4 space-y-4 bg-gray-700 rounded-md">
-          {loading && <p className="text-gray-500 text-center">Loading...</p>}
-          {error && <p className="text-red-500 text-center">{error}</p>}
+        <div className="flex-1 overflow-y-auto max-w-3xl mx-auto w-full p-4 space-y-4 rounded-2xl border border-slate-700/60 bg-slate-900/40 backdrop-blur shadow-lg">
+          {loading && (
+            <p className="text-slate-300/80 text-center">Loading...</p>
+          )}
+          {error && <p className="text-rose-400 text-center">{error}</p>}
 
           {Array.isArray(doubt) && doubt.length > 0 ? (
             doubt.map((d) => {
@@ -70,8 +71,8 @@ const PostDoubt = () => {
                   className={`flex ${isMine ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`relative max-w-xs p-3 rounded-2xl shadow 
-            ${isMine ? "bg-blue-500 text-white" : "bg-gray-200 text-black"}`}
+                    className={`relative max-w-xs p-3 rounded-2xl shadow border 
+            ${isMine ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-white/10" : "bg-slate-900/60 text-slate-100 border-slate-700/60"}`}
                   >
                     <div className="flex justify-between items-start gap-2">
                       {/* ✅ If editing this doubt */}
@@ -80,7 +81,7 @@ const PostDoubt = () => {
                           <textarea
                             value={editMessage}
                             onChange={(e) => setEditMessage(e.target.value)}
-                            className="w-full p-2 border rounded text-black"
+                            className="w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-slate-100 placeholder:text-slate-400 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20"
                           />
                           <div className="flex gap-2 mt-2">
                             <button
@@ -95,7 +96,7 @@ const PostDoubt = () => {
                                 setEditMessage("");
                                 dispatch(ShowDoubt()); // refresh after edit
                               }}
-                              className="bg-green-500 px-3 py-1 rounded text-white"
+                              className="bg-emerald-600 hover:bg-emerald-700 px-3 py-1 rounded-lg text-white"
                             >
                               Save
                             </button>
@@ -104,7 +105,7 @@ const PostDoubt = () => {
                                 setEditingDoubt(null);
                                 setEditMessage("");
                               }}
-                              className="bg-gray-500 px-3 py-1 rounded text-white"
+                              className="bg-slate-600 hover:bg-slate-700 px-3 py-1 rounded-lg text-white"
                             >
                               Cancel
                             </button>
@@ -121,20 +122,20 @@ const PostDoubt = () => {
                             onClick={() =>
                               setOpenMenu(openMenu === d._id ? null : d._id)
                             }
-                            className="p-1 rounded-full hover:bg-black/10"
+                            className="p-1 rounded-full hover:bg-white/10"
                           >
                             <BsThreeDotsVertical />
                           </button>
 
                           {openMenu === d._id && (
-                            <div className="absolute right-0 mt-1 w-24 bg-white text-black rounded-lg shadow-lg z-10">
+                            <div className="absolute right-0 mt-1 w-28 rounded-xl border border-slate-700/60 bg-slate-950 text-slate-100 shadow-xl z-10 overflow-hidden">
                               <button
                                 onClick={() => {
                                   setEditingDoubt(d._id);
                                   setEditMessage(d.message);
                                   setOpenMenu(null);
                                 }}
-                                className="block w-full text-left px-3 py-1 hover:bg-gray-200"
+                                className="block w-full text-left px-3 py-2 hover:bg-slate-800"
                               >
                                 Edit
                               </button>
@@ -143,7 +144,7 @@ const PostDoubt = () => {
                                   dispatch(deleteDoubt({ doubtId: d._id }));
                                   setOpenMenu(null);
                                 }}
-                                className="block w-full text-left px-3 py-1 hover:bg-gray-200"
+                                className="block w-full text-left px-3 py-2 hover:bg-slate-800"
                               >
                                 Delete
                               </button>
@@ -153,7 +154,11 @@ const PostDoubt = () => {
                       )}
                     </div>
 
-                    <small className="block text-xs mt-1 opacity-75">
+                    <small
+                      className={`block text-xs mt-1 ${
+                        isMine ? "text-white/70" : "text-slate-400"
+                      }`}
+                    >
                       {d.userId?.name || "Unknown"} •{" "}
                       {new Date(d.createdAt).toLocaleTimeString()}
                     </small>
@@ -162,7 +167,7 @@ const PostDoubt = () => {
               );
             })
           ) : (
-            <p className="text-gray-500 text-center">No doubts yet</p>
+            <p className="text-slate-300/80 text-center">No doubts yet</p>
           )}
 
           {/* 👇 Yeh div hamesha last me hota hai */}
@@ -170,7 +175,7 @@ const PostDoubt = () => {
         </div>
 
         {/* Post doubt form */}
-        <div className="sticky bottom-0 shadow-lg w-full">
+        <div className="sticky bottom-0 w-full border-t border-slate-800/60 bg-slate-950/70 backdrop-blur shadow-lg">
           <div className="max-w-2xl mx-auto p-4">
             <h2 className="text-xl font-bold mb-2 text-white/90">
               Ask and Solve Doubt
@@ -179,14 +184,14 @@ const PostDoubt = () => {
               <textarea
                 value={message}
                 onChange={handleUserInput}
-                className="flex-1 border-2 rounded-xl p-3 resize-none text-white/90 outline-none placeholder:text-white/90"
+                className="flex-1 rounded-xl border border-slate-700 bg-slate-950/60 p-3 resize-none text-slate-100 outline-none placeholder:text-slate-400 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20"
                 rows="1"
                 placeholder="Type your doubt here..."
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-xl"
+                className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-4 py-2 rounded-xl hover:from-indigo-500 hover:to-purple-500"
               >
                 {loading ? "Posting..." : "Post Doubt"}
               </button>

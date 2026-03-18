@@ -12,16 +12,16 @@ function Footer() {
   return (
     <>
       {/* Main Footer Section */}
-      <footer className="w-full flex flex-col justify-center items-center text-black py-10 bg-gray-100">
-        <div className="w-full max-w-7xl px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <footer className="w-full flex flex-col justify-center items-center text-slate-300 py-6 sm:py-8 md:py-10 bg-slate-900 border-t border-slate-800">
+        <div className="w-full max-w-7xl px-3 sm:px-5 md:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-10">
           {/* Products */}
 
           <div className="flex flex-col items-center lg:items-center">
-            <h2 className="text-lg md:text-2xl font-bold underline underline-offset-8 decoration-amber-500 decoration-2">
+            <h2 className="text-base sm:text-lg md:text-xl font-bold underline underline-offset-4 sm:underline-offset-6 md:underline-offset-8 decoration-blue-500 decoration-2">
               Products Links
             </h2>
 
-            <ul className="flex flex-col mt-5 gap-3 md:gap-4">
+            <ul className="flex flex-col mt-3 sm:mt-4 md:mt-5 gap-2 sm:gap-3 md:gap-4">
               {[
                 {
                   name: "Upsc Courses",
@@ -46,9 +46,9 @@ function Footer() {
               ].map((item, idx) => (
                 <li
                   key={idx}
-                  className="flex items-center gap-2 hover:translate-x-2 transition-all ease-in-out active:scale-95 hover:text-blue-800"
+                  className="flex items-center gap-1 sm:gap-2 hover:translate-x-1 sm:hover:translate-x-2 transition-all ease-in-out active:scale-95 hover:text-blue-400 text-xs sm:text-sm md:text-base"
                 >
-                  <FaArrowRight />
+                  <FaArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
                   <a
                     href={item.link}
                     target="_blank"
@@ -65,11 +65,11 @@ function Footer() {
           {/* API Links */}
 
           <div className="flex flex-col items-center lg:items-center">
-            <h2 className="text-lg md:text-2xl font-bold underline underline-offset-8 decoration-amber-500 decoration-2">
+            <h2 className="text-base sm:text-lg md:text-xl font-bold underline underline-offset-4 sm:underline-offset-6 md:underline-offset-8 decoration-blue-500 decoration-2">
               Free API's Links
             </h2>
 
-            <ul className="flex flex-col mt-5 gap-3 md:gap-4">
+            <ul className="flex flex-col mt-3 sm:mt-4 md:mt-5 gap-2 sm:gap-3 md:gap-4">
               {[
                 {
                   name: "Pokemon API",
@@ -90,9 +90,9 @@ function Footer() {
               ].map((item, idx) => (
                 <li
                   key={idx}
-                  className="flex items-center gap-2 hover:translate-x-2 transition-all ease-in-out active:scale-95 hover:text-blue-800"
+                  className="flex items-center gap-1 sm:gap-2 hover:translate-x-1 sm:hover:translate-x-2 transition-all ease-in-out active:scale-95 hover:text-blue-400 text-xs sm:text-sm md:text-base"
                 >
-                  <FaArrowRight />
+                  <FaArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
                   <a
                     href={item.link}
                     target="_blank"
@@ -108,11 +108,11 @@ function Footer() {
 
           {/* Free Courses Links */}
           <div className="flex flex-col items-center lg:items-center">
-            <h2 className="text-lg md:text-2xl font-bold underline underline-offset-8 decoration-amber-500 decoration-2">
+            <h2 className="text-base sm:text-lg md:text-xl font-bold underline underline-offset-4 sm:underline-offset-6 md:underline-offset-8 decoration-blue-500 decoration-2">
               Free Course Links
             </h2>
 
-            <ul className="flex flex-col mt-5 gap-3 md:gap-4">
+            <ul className="flex flex-col mt-3 sm:mt-4 md:mt-5 gap-2 sm:gap-3 md:gap-4">
               {[
                 {
                   name: "Development Course",
@@ -137,9 +137,9 @@ function Footer() {
               ].map((item, idx) => (
                 <li
                   key={idx}
-                  className="flex items-center gap-2 hover:translate-x-2 transition-all ease-in-out active:scale-95 hover:text-blue-800"
+                  className="flex items-center gap-1 sm:gap-2 hover:translate-x-1 sm:hover:translate-x-2 transition-all ease-in-out active:scale-95 hover:text-blue-400 text-xs sm:text-sm md:text-base"
                 >
-                  <FaArrowRight />
+                  <FaArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
                   <a
                     href={item.link}
                     target="_blank"
@@ -155,11 +155,11 @@ function Footer() {
 
           {/* Helpful Links */}
           <div className="flex flex-col items-center lg:items-center">
-            <h2 className="text-lg md:text-2xl font-bold underline underline-offset-8 decoration-amber-500 decoration-2">
+            <h2 className="text-base sm:text-lg md:text-xl font-bold underline underline-offset-4 sm:underline-offset-6 md:underline-offset-8 decoration-blue-500 decoration-2">
               Helpful Links
             </h2>
 
-            <ul className="flex flex-col mt-5 gap-3 md:gap-4">
+            <ul className="flex flex-col mt-3 sm:mt-4 md:mt-5 gap-2 sm:gap-3 md:gap-4">
               {[
                 {
                   name: "Privacy Policy",
@@ -176,32 +176,32 @@ function Footer() {
               ].map((item, idx) => (
                 <li
                   key={idx}
-                  className="flex items-center gap-2 hover:translate-x-2 transition-all ease-in-out active:scale-95 hover:text-blue-800"
+                  className="flex items-center gap-1 sm:gap-2 hover:translate-x-1 sm:hover:translate-x-2 transition-all ease-in-out active:scale-95 hover:text-blue-400 text-xs sm:text-sm md:text-base"
                 >
-                  <FaArrowRight />
+                  <FaArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
                   <Link to={item.path}>{item.name}</Link>
                 </li>
               ))}
             </ul>
           </div>
         </div>
-        <h3 className="text-center mt-10 mb-[-20px] font-semibold">
+        <h3 className="text-center mt-8 sm:mt-10 mb-[-20px] font-semibold text-sm sm:text-base md:text-lg">
           Copyright @ {year} | All rights reserved
         </h3>
       </footer>
 
       {/* Social Media Above Brand */}
-      <div className="flex flex-col items-center mt-6">
-        <h3 className="text-lg md:text-2xl font-semibold">
+      <div className="flex flex-col items-center mt-4 sm:mt-6">
+        <h3 className="text-base sm:text-lg md:text-xl font-semibold">
           Social Media Links
         </h3>
-        <ul className="flex flex-wrap gap-5 text-3xl md:text-4xl mt-4 justify-center">
+        <ul className="flex flex-wrap gap-3 sm:gap-4 md:gap-5 text-2xl sm:text-3xl md:text-4xl mt-3 sm:mt-4 justify-center">
           <a
             target="_blank"
             href="https://www.instagram.com/israfil_hussainn?igsh=MW1kdXFhYWthczQwYQ=="
           >
             <li className="hover:scale-125 transition">
-              <FaInstagram className="cursor-pointer text-pink-600" />
+              <FaInstagram className="cursor-pointer text-pink-500 w-8 h-8 sm:w-10 sm:h-10" />
             </li>
           </a>
 
@@ -210,7 +210,7 @@ function Footer() {
             href="https://github.com/israfil-hussainn"
           >
             <li className="hover:scale-125 transition">
-              <FaGithub className="cursor-pointer" />
+              <FaGithub className="cursor-pointer text-slate-400 w-8 h-8 sm:w-10 sm:h-10" />
             </li>
           </a>
 
@@ -219,16 +219,16 @@ function Footer() {
             href="https://x.com/Israfilhussainn?t=tjkVnzoO8HoqkEdhWfCQaw&s=09"
           >
             <li className="hover:scale-125 transition">
-              <FaXTwitter className="cursor-pointer" />
+              <FaXTwitter className="cursor-pointer text-slate-300 w-8 h-8 sm:w-10 sm:h-10" />
             </li>
           </a>
 
           <a
             target="_blank"
-            href="https://www.linkedin.com/in/md-israfil-hussain-1b8849254?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+            href="https://www.linkedin.com/in/israfil-hussainn-8b8a2a191"
           >
             <li className="hover:scale-125 transition">
-              <FaLinkedin className="cursor-pointer" />
+              <FaLinkedin className="cursor-pointer text-blue-500 w-8 h-8 sm:w-10 sm:h-10" />
             </li>
           </a>
         </ul>

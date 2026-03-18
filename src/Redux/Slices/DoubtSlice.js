@@ -2,6 +2,19 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import toast from "react-hot-toast";
 import axiosInstance from "../../Helpers/axiosInstance";
 
+const safeSetJson = (key, value) => {
+  try {
+    const json = JSON.stringify(value);
+    if (json === undefined) {
+      localStorage.removeItem(key);
+    } else {
+      localStorage.setItem(key, json);
+    }
+  } catch {
+    // ignore storage errors
+  }
+};
+
 // Create new doubt
 export const createDoubt = createAsyncThunk(
   "doubts/createDoubt",
@@ -73,7 +86,15 @@ const doubtSlice = createSlice({
     doubt: [],
     loading: false,
     error: null,
-    data: JSON.parse(localStorage.getItem("data")) || {},
+    data: (() => {
+      try {
+        const raw = localStorage.getItem("data");
+        if (!raw || raw === "undefined" || raw === "null") return {};
+        return JSON.parse(raw);
+      } catch {
+        return {};
+      }
+    })(),
   },
   reducers: {},
   extraReducers: (builder) => {
@@ -81,7 +102,7 @@ const doubtSlice = createSlice({
       // For Add Doubt
       .addCase(createDoubt.fulfilled, (state, action) => {
         const AddDoubt = action.payload;
-        localStorage.setItem("data", JSON.stringify(AddDoubt));
+        safeSetJson("data", AddDoubt);
       })
       // For Update Doubt
       .addCase(updateDoubt.fulfilled, (state, action) => {
@@ -101,12 +122,12 @@ const doubtSlice = createSlice({
       .addCase(ShowDoubt.fulfilled, (state, action) => {
         const allDoubt = action.payload;
         state.doubt = allDoubt;
-        localStorage.setItem("data", JSON.stringify(allDoubt));
+        safeSetJson("data", allDoubt);
       })
       //For Query
       .addCase(ContactUs.fulfilled, (state, action) => {
         state.newContact = action.payload;
-        localStorage.setItem("data", JSON.stringify(action.payload));
+        safeSetJson("data", action.payload);
       });
   },
 });

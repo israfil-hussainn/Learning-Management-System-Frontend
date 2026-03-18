@@ -38,32 +38,32 @@ function DeleteAccount() {
   return (
     <div>
       {!showForm ? (
-        <div className="bg-gray-800/50 rounded-2xl p-6 border border-gray-700 shadow-2xl text-center">
+        <div className="bg-slate-900/50 rounded-2xl p-6 border border-slate-800 shadow-2xl text-center">
           <div className="text-6xl mb-4">
-            <FaTrashAlt className="text-indigo-400" />
+            <FaTrashAlt className="text-red-400" />
           </div>
-          <h3 className="text-2xl font-bold mb-2">
+          <h3 className="text-2xl font-bold mb-2 text-white">
             Delete Account Permanently
           </h3>
-          <p className="text-gray-400 mb-6">
+          <p className="text-slate-400 mb-6">
             Permanently delete your account. This action cannot be undone.
           </p>
           <button
             onClick={() => setShowForm(true)}
-            className="px-6 py-3 rounded-xl bg-red-600 text-white"
+            className="px-6 py-3 rounded-xl bg-red-600 text-white font-semibold hover:bg-red-700 transition-colors"
           >
             Delete Account
           </button>
         </div>
       ) : (
-        <div className="bg-gray-800/50 rounded-2xl p-6 border border-gray-700 shadow-2xl">
+        <div className="bg-slate-900/50 rounded-2xl p-6 border border-slate-800 shadow-2xl">
           <FaAngleDoubleLeft
             size={24}
-            className="cursor-pointer"
+            className="cursor-pointer text-slate-400 hover:text-white transition-colors"
             onClick={() => setShowForm(false)}
           />
-          <h3 className="text-3xl font-bold text-center mb-6 text-white underline underline-offset-8 decoration-amber-400 flex justify-center items-center gap-2">
-            <FaTrashAlt className="text-amber-500 size-10 mt-2" />
+          <h3 className="text-3xl font-bold text-center mb-6 text-white underline underline-offset-8 decoration-red-400 flex justify-center items-center gap-2">
+            <FaTrashAlt className="text-red-500 size-10 mt-2" />
             Delete Account
           </h3>
           <form onSubmit={handleSave} className="space-y-4">
@@ -73,7 +73,7 @@ function DeleteAccount() {
                 name="password"
                 placeholder="Enter Password"
                 id="password"
-                className="w-1/2 px-3 py-2 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 border-1"
+                className="w-1/2 px-3 py-2 rounded-lg text-white bg-slate-800/80 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500 placeholder-slate-500"
                 value={formData.password}
                 onChange={handleUserInput}
               />
@@ -81,8 +81,8 @@ function DeleteAccount() {
             <div className="flex justify-center mt-5">
               <button
                 type="submit"
-                className="px-6 py-3 rounded-xl bg-red-600 text-white font-semibold transition transform hover:scale-105 active:scale-95 cursor-pointer"
-                onClick={() => alert("Confirm Permanently Delete")}
+                className="px-6 py-3 rounded-xl bg-red-600 text-white font-semibold transition transform hover:scale-105 active:scale-95 cursor-pointer hover:bg-red-700"
+                onClick={() => alert("Confirm Permanent Delete")}
               >
                 Submit
               </button>

@@ -1,0 +1,2161 @@
+/* Light theme styles - Professional and Accessible */
+.light {
+  color-scheme: light;
+  background-color: #ffffff !important;
+}
+
+/* Force all backgrounds to white/light colors */
+.light body,
+.light .min-h-screen,
+.light .bg-slate-900,
+.light .bg-gray-900,
+.light .bg-gradient-to-br,
+.light .bg-gradient-to-b {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+}
+
+/* Force all text to dark colors for visibility in light mode */
+.light .text-slate-300,
+.light .text-slate-400,
+.light .text-slate-200,
+.light .text-white,
+.light .text-white-70,
+.light .text-white-80,
+.light .text-slate-100,
+.light .text-slate-700,
+.light .text-slate-600,
+.light .text-slate-500,
+.light h1,
+.light h2,
+.light h3,
+.light h4,
+.light h5,
+.light h6,
+.light p,
+.light span,
+.light div,
+.light button,
+.light input,
+.light textarea,
+.light select,
+.light label {
+  color: #1e293b !important;
+}
+
+/* Universal theme classes - Apply to all pages */
+.light body,
+.light .min-h-screen,
+.light .bg-slate-900,
+.light .bg-gray-900,
+.light .bg-gradient-to-br,
+.light .bg-gradient-to-b,
+.light .from-slate-900,
+.light .via-slate-950,
+.light .to-black {
+  background-color: #ffffff !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%) !important;
+}
+
+/* Force all text to dark colors for visibility in light mode */
+.light body,
+.light .text-slate-300,
+.light .text-slate-400,
+.light .text-slate-200,
+.light .text-white,
+.light .text-white-70,
+.light .text-white-80,
+.light .text-slate-100,
+.light .text-slate-700,
+.light .text-slate-600,
+.light .text-slate-500,
+.light h1,
+.light h2,
+.light h3,
+.light h4,
+.light h5,
+.light h6,
+.light p,
+.light span,
+.light div,
+.light button,
+.light input,
+.light textarea,
+.light select,
+.light label,
+.light .text-blue-400,
+.light .text-indigo-400,
+.light .text-green-400,
+.light .text-pink-500,
+.light .text-orange-500,
+.light .text-yellow-500,
+.light .text-red-500,
+.light .text-purple-400,
+.light .text-gray-500,
+.light .text-gray-400,
+.light .text-gray-300,
+.light .text-gray-200,
+.light .text-gray-100,
+.light .text-gray-900,
+.light .text-gray-800,
+.light .text-gray-700,
+.light .text-gray-600 {
+  color: #1e293b !important;
+}
+
+/* Background colors - Professional light theme */
+.light .bg-slate-900 {
+  background-color: #ffffff !important;
+}
+
+.light .bg-slate-950 {
+  background-color: #f8fafc !important;
+}
+
+.light .bg-slate-800 {
+  background-color: #f1f5f9 !important;
+}
+
+.light .bg-slate-700 {
+  background-color: #e2e8f0 !important;
+}
+
+.light .bg-slate-600 {
+  background-color: #cbd5e1 !important;
+}
+
+.light .bg-gray-800 {
+  background-color: #f1f5f9 !important;
+}
+
+.light .bg-gray-700 {
+  background-color: #e2e8f0 !important;
+}
+
+.light .bg-gray-600 {
+  background-color: #cbd5e1 !important;
+}
+
+.light .bg-gray-100 {
+  background-color: #f8fafc !important;
+}
+
+.light .bg-white {
+  background-color: #ffffff !important;
+}
+
+/* Card backgrounds */
+.light .bg-gray-800\/50 {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .bg-slate-900\/50 {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .bg-slate-800\/30 {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.light .bg-slate-800\/80 {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Button colors - High contrast */
+.light .bg-gray-600 {
+  background-color: #475569 !important;
+  color: #ffffff !important;
+  border: 1px solid #334155 !important;
+}
+
+.light .bg-gray-700 {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+  border: 1px solid #1e293b !important;
+}
+
+.light .bg-blue-600 {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+.light .bg-indigo-600 {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+.light .bg-purple-600 {
+  background-color: #8b5cf6 !important;
+  color: #ffffff !important;
+}
+
+.light .bg-pink-600 {
+  background-color: #db2777 !important;
+  color: #ffffff !important;
+}
+
+/* Input fields */
+.light input,
+.light textarea,
+.light select {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.light input:focus,
+.light textarea:focus,
+.light select:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+  outline: none !important;
+}
+
+/* Navbar specific */
+.light .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.light .border-slate-200\/50 {
+  border-color: rgba(203, 213, 225, 0.5) !important;
+}
+
+/* Footer */
+.light .bg-gray-100 {
+  background-color: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+.light .border-gray-700 {
+  border-color: #cbd5e1 !important;
+}
+
+/* Gradients - Light and professional */
+.light .from-gray-900 {
+  --tw-gradient-from: rgb(248 250 252) !important;
+}
+
+.light .via-gray-800 {
+  --tw-gradient-via: rgb(241 245 249) !important;
+}
+
+.light .to-gray-900 {
+  --tw-gradient-to: rgb(248 250 252) !important;
+}
+
+.light .from-slate-900 {
+  --tw-gradient-from: rgb(255 255 255) !important;
+}
+
+.light .via-indigo-950 {
+  --tw-gradient-via: rgb(248 250 252) !important;
+}
+
+.light .to-slate-950 {
+  --tw-gradient-to: rgb(248 250 252) !important;
+}
+
+.light .from-blue-600 {
+  --tw-gradient-from: rgb(59 130 246) !important;
+}
+
+.light .via-purple-600 {
+  --tw-gradient-via: rgb(168 85 247) !important;
+}
+
+.light .to-pink-600 {
+  --tw-gradient-to: rgb(236 72 153) !important;
+}
+
+.light .from-indigo-600 {
+  --tw-gradient-from: rgb(79 70 229) !important;
+}
+
+.light .to-purple-600 {
+  --tw-gradient-to: rgb(168 85 247) !important;
+}
+
+/* Icons and accents - High visibility in light mode */
+.light .text-blue-400 {
+  color: #2563eb !important;
+}
+
+.light .text-indigo-400 {
+  color: #4f46e5 !important;
+}
+
+.light .text-green-400 {
+  color: #059669 !important;
+}
+
+.light .text-pink-500 {
+  color: #db2777 !important;
+}
+
+.light .text-orange-500 {
+  color: #f97316 !important;
+}
+
+.light .text-yellow-500 {
+  color: #d97706 !important;
+}
+
+.light .text-red-500 {
+  color: #dc2626 !important;
+}
+
+.light .text-purple-400 {
+  color: #8b5cf6 !important;
+}
+
+.light .text-gray-500 {
+  color: #6b7280 !important;
+}
+
+.light .text-gray-400 {
+  color: #9ca3af !important;
+}
+
+.light .text-gray-300 {
+  color: #d1d5db !important;
+}
+
+.light .text-gray-200 {
+  color: #e2e8f0 !important;
+}
+
+.light .text-gray-100 {
+  color: #f1f5f9 !important;
+}
+
+/* Hover states */
+.light .hover\:bg-slate-100:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.light .hover\:bg-gray-700:hover {
+  background-color: #334155 !important;
+}
+
+.light .hover\:bg-gray-600:hover {
+  background-color: #475569 !important;
+}
+
+.light .hover\:bg-indigo-100:hover {
+  background-color: #dbeafe !important;
+}
+
+.light .hover\:bg-blue-400:hover {
+  background-color: #dbeafe !important;
+}
+
+.light .hover\:text-blue-400:hover {
+  color: #1d4ed8 !important;
+}
+
+.light .hover\:text-indigo-400:hover {
+  color: #4338ca !important;
+}
+
+/* Better shadows for light mode */
+.light .shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08) !important;
+}
+
+.light .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Dark theme styles (default - keep existing) */
+.dark {
+  color-scheme: dark;
+  background-color: #0f172a !important;
+}
+
+/* Theme transition */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Course pages specific - Professional light mode colors */
+.light .course-create-card,
+.light .course-create-button,
+.light .course-create-heading,
+.light .course-create-label,
+.light .course-create-input,
+.light .course-create-upload,
+.light .course-create-upload-text,
+.light .course-create-upload-hint,
+.light .course-create-currency,
+.light .course-list-card,
+.light .course-list-input,
+.light .course-list-select,
+.light .course-list-button,
+.light .course-desc-main,
+.light .course-desc-card,
+.light .course-desc-title,
+.light .course-desc-label,
+.light .course-desc-price,
+.light .course-desc-detail,
+.light .course-desc-image,
+.light .course-desc-teacher,
+.light .course-desc-teacher-name,
+.light .course-desc-teacher-subject,
+.light .course-desc-description,
+.light .course-desc-list,
+.light .course-desc-list-item,
+.light .course-desc-enroll-btn,
+.light .course-desc-back-btn,
+.light .add-lecture-card,
+.light .add-lecture-back-btn,
+.light .add-lecture-heading,
+.light .add-lecture-label,
+.light .add-lecture-input,
+.light .add-lecture-upload,
+.light .add-lecture-upload-icon,
+.light .add-lecture-upload-text,
+.light .add-lecture-icon,
+.light .add-lecture-video,
+.light .study-page-main,
+.light .study-page-header,
+.light .study-page-title,
+.light .study-page-nav,
+.light .study-page-back-btn,
+.light .study-page-tab,
+.light .study-page-main,
+.light .study-page-content,
+.light .view-lecture-main,
+.light .view-lecture-card,
+.light .view-lecture-heading,
+.light .view-lecture-label,
+.light .view-lecture-content,
+.light .update-lecture-main,
+.light .update-lecture-card,
+.light .update-lecture-heading,
+.light .update-lecture-label,
+.light .update-lecture-input,
+.light .update-lecture-content,
+.light .lectures-all-info-main,
+.light .lectures-all-info-card,
+.light .lectures-all-info-heading,
+.light .lectures-all-info-content {
+  color: #1e293b !important;
+}
+
+/* Add Lecture page - Match CourseCreate structure */
+.light .add-lecture-card {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .add-lecture-heading {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+.light .add-lecture-heading .text-white {
+  color: #111827 !important;
+}
+
+.light .add-lecture-heading .bg-gradient-to-br {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+}
+
+.light .add-lecture-heading .bg-gradient-to-br .text-white {
+  color: #ffffff !important;
+}
+
+.light .add-lecture-label {
+  color: #374151 !important;
+  font-weight: 500 !important;
+}
+
+.light .add-lecture-back-btn {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .add-lecture-back-btn:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.light .add-lecture-input {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .add-lecture-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.light .add-lecture-upload {
+  background-color: #f8fafc !important;
+  border: 2px dashed #cbd5e1 !important;
+  color: #64748b !important;
+}
+
+.light .add-lecture-upload:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+}
+
+.light .add-lecture-upload-icon {
+  color: #6b7280 !important;
+}
+
+.light .add-lecture-upload-text {
+  color: #1e293b !important;
+  font-weight: 500 !important;
+}
+
+.light .add-lecture-icon {
+  color: #6b7280 !important;
+}
+
+.light .add-lecture-video {
+  border-color: #e2e8f0 !important;
+}
+
+
+/* Lectures All Info page - Professional light mode */
+.light .lectures-all-info-main {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%) !important;
+  min-height: 100vh !important;
+}
+
+.light .lectures-all-info-nav {
+  background-color: #ffffff !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .lectures-all-info-tab {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .lectures-all-info-tab:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.light .lectures-all-info-tab.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important;
+}
+
+.light .lectures-all-info-add-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.3) !important;
+}
+
+.light .lectures-all-info-add-btn:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  box-shadow: 0 15px 25px -5px rgba(16, 185, 129, 0.4) !important;
+}
+
+.light .lectures-all-info-content {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  color: #1e293b !important;
+}
+
+.light .lectures-all-info-section {
+  background-color: transparent !important;
+}
+
+.light .lectures-all-info-card {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+  color: #1e293b !important;
+}
+
+.light .lectures-all-info-card:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.08) !important;
+}
+
+.light .lectures-all-info-thumbnail {
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .lectures-all-info-title {
+  color: #111827 !important;
+  font-weight: 600 !important;
+}
+
+.light .lectures-all-info-link {
+  color: #2563eb !important;
+  font-weight: 500 !important;
+}
+
+.light .lectures-all-info-link:hover {
+  color: #1d4ed8 !important;
+}
+
+.light .lectures-all-info-update-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2) !important;
+}
+
+.light .lectures-all-info-update-btn:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  box-shadow: 0 6px 8px -1px rgba(16, 185, 129, 0.3) !important;
+}
+
+.light .lectures-all-info-delete-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.2) !important;
+}
+
+.light .lectures-all-info-delete-btn:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+  box-shadow: 0 6px 8px -1px rgba(239, 68, 68, 0.3) !important;
+}
+
+.light .lectures-all-info-divider {
+  border-color: #e2e8f0 !important;
+}
+
+.light .lectures-all-info-classnote {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .lectures-all-info-classnote:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+.light .lectures-all-info-label {
+  color: #374151 !important;
+  font-weight: 500 !important;
+}
+
+/* Empty states and notices section */
+.light .lectures-all-info-empty {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .lectures-all-info-empty-img {
+  opacity: 0.6 !important;
+  filter: grayscale(20%) !important;
+}
+
+.light .lectures-all-info-empty-title {
+  color: #111827 !important;
+  font-weight: 600 !important;
+}
+
+.light .lectures-all-info-empty-text {
+  color: #6b7280 !important;
+  font-weight: 400 !important;
+}
+
+.light .lectures-all-info-notices {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+  padding: 24px !important;
+}
+
+.light .lectures-all-info-notices-title {
+  color: #111827 !important;
+  font-weight: 700 !important;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.light .lectures-all-info-notices-text {
+  color: #6b7280 !important;
+  font-weight: 500 !important;
+  font-style: italic !important;
+}
+
+.light .add-lecture-file {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .add-lecture-file:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.light .add-lecture-file .file\:bg-amber-200 {
+  background-color: #fef3c7 !important;
+  color: #1e293b !important;
+}
+
+.light .add-lecture-submit-btn {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.3) !important;
+}
+
+.light .add-lecture-submit-btn:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+  box-shadow: 0 15px 25px -5px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Update Lecture page - Match AddLectures structure */
+.light .update-lecture-card {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .update-lecture-back-btn {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .update-lecture-back-btn:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.light .update-lecture-heading {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+.light .update-lecture-heading .text-white {
+  color: #111827 !important;
+}
+
+.light .update-lecture-heading .bg-gradient-to-br {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+}
+
+.light .update-lecture-heading .bg-gradient-to-br .text-white {
+  color: #ffffff !important;
+}
+
+.light .update-lecture-label {
+  color: #374151 !important;
+  font-weight: 500 !important;
+}
+
+.light .update-lecture-input {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .update-lecture-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.light .update-lecture-upload {
+  background-color: #f8fafc !important;
+  border: 2px dashed #cbd5e1 !important;
+  color: #64748b !important;
+}
+
+.light .update-lecture-upload:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+}
+
+.light .update-lecture-upload-icon {
+  color: #6b7280 !important;
+}
+
+.light .update-lecture-upload-text {
+  color: #1e293b !important;
+  font-weight: 500 !important;
+}
+
+.light .update-lecture-icon {
+  color: #6b7280 !important;
+}
+
+.light .update-lecture-video {
+  border-color: #e2e8f0 !important;
+}
+
+.light .update-lecture-file {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .update-lecture-file:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.light .update-lecture-file .file\:bg-amber-200 {
+  background-color: #fef3c7 !important;
+  color: #1e293b !important;
+}
+
+.light .update-lecture-submit-btn {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.3) !important;
+}
+
+.light .update-lecture-submit-btn:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+  box-shadow: 0 15px 25px -5px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Update Lecture form structure */
+.light .update-lecture-form {
+  background-color: transparent !important;
+}
+
+.light .update-lecture-form .space-y-6 > div {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  transition: all 0.3s ease !important;
+}
+
+.light .update-lecture-form .space-y-6 > div:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.08) !important;
+}
+
+.light .update-lecture-form .space-y-6 > div:focus-within {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* View Lecture page - Match AddLectures structure */
+.light .view-lecture-main {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%) !important;
+  min-height: 100vh !important;
+}
+
+.light .view-lecture-card {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  color: #1e293b !important;
+}
+
+.light .view-lecture-back-btn {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .view-lecture-back-btn:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.light .view-lecture-title {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+.light .view-lecture-title .text-white {
+  color: #111827 !important;
+}
+
+.light .view-lecture-title .bg-gradient-to-br {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+}
+
+.light .view-lecture-title .bg-gradient-to-br .text-white {
+  color: #ffffff !important;
+}
+
+.light .view-lecture-video {
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .view-lecture-empty {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  color: #6b7280 !important;
+  padding: 24px !important;
+  font-weight: 500 !important;
+}
+
+/* View Lecture form sections */
+.light .view-lecture-card .space-y-6 > div {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  transition: all 0.3s ease !important;
+}
+
+.light .view-lecture-card .space-y-6 > div:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.08) !important;
+}
+
+.light .view-lecture-card .space-y-6 > div h2 {
+  color: #111827 !important;
+  font-weight: 600 !important;
+}
+
+.light .view-lecture-card .space-y-6 > div p {
+  color: #6b7280 !important;
+  font-weight: 400 !important;
+}
+
+.light .view-lecture-card .space-y-6 > div .text-blue-400 {
+  color: #2563eb !important;
+}
+
+/* Study Page - Professional light mode */
+.light .study-page-main {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%) !important;
+  min-height: 100vh !important;
+}
+
+.light .study-page-header {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+}
+
+.light .study-page-title {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.light .study-page-nav {
+  background-color: #ffffff !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .study-page-back-btn {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .study-page-back-btn:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.light .study-page-tab {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .study-page-tab:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.light .study-page-tab.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important;
+}
+
+.light .study-page-content {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  color: #1e293b !important;
+}
+
+.light .study-page-content .bg-white {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .study-page-content .bg-gray-50 {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .study-page-content .text-gray-700 {
+  color: #374151 !important;
+}
+
+.light .study-page-content .text-gray-900 {
+  color: #111827 !important;
+}
+
+.light .study-page-content .bg-indigo-50 {
+  background-color: #eff6ff !important;
+  color: #1e293b !important;
+}
+
+.light .study-page-content .ring-indigo-200 {
+  border-color: #c7d2fe !important;
+}
+
+.light .study-page-content .text-indigo-700 {
+  color: #4338ca !important;
+}
+
+/* Subjects Study Page - Enhanced UI Theme */
+.light .subject-card {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+  color: #1e293b !important;
+}
+
+.light .subject-card:hover {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  transform: translateY(-4px) !important;
+}
+
+.light .subject-icon-container {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2) !important;
+}
+
+.light .subject-icon-container:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+  box-shadow: 0 8px 12px -1px rgba(59, 130, 246, 0.3) !important;
+}
+
+.light .subject-name {
+  color: #111827 !important;
+  font-weight: 600 !important;
+}
+
+.light .subject-name:hover {
+  color: #2563eb !important;
+}
+
+.light .subject-stats {
+  color: #6b7280 !important;
+}
+
+.light .subject-lectures-count {
+  color: #6b7280 !important;
+}
+
+.light .subject-divider {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+}
+
+.light .subject-action-btn {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .subject-delete-btn:hover {
+  background-color: #fef2f2 !important;
+  border-color: #fecaca !important;
+  color: #dc2626 !important;
+}
+
+.light .subject-edit-btn:hover {
+  background-color: #eff6ff !important;
+  border-color: #dbeafe !important;
+  color: #2563eb !important;
+}
+
+.light .add-subject-card {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+  border: 2px dashed #cbd5e1 !important;
+  color: #64748b !important;
+}
+
+.light .add-subject-card:hover {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+  border-color: #94a3b8 !important;
+  color: #475569 !important;
+}
+
+.light .add-subject-icon {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2) !important;
+}
+
+.light .add-subject-icon:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+  box-shadow: 0 8px 12px -1px rgba(59, 130, 246, 0.3) !important;
+}
+
+.light .add-subject-text {
+  color: #374151 !important;
+  font-weight: 500 !important;
+}
+
+.light .add-subject-text:hover {
+  color: #2563eb !important;
+}
+
+.light .add-subject-divider {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+}
+
+/* Modal Theme */
+.light .bg-white.dark\:bg-slate-900 {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .bg-white.dark\:bg-slate-900 h2 {
+  color: #111827 !important;
+}
+
+.light .bg-white.dark\:bg-slate-900 input {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .bg-white.dark\:bg-slate-900 input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.light .bg-white.dark\:bg-slate-900 button {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2) !important;
+}
+
+.light .bg-white.dark\:bg-slate-900 button:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+  box-shadow: 0 8px 12px -1px rgba(59, 130, 246, 0.3) !important;
+}
+
+/* StudyPage Subjects Section Theme */
+.light .subjects-section {
+  background-color: transparent !important;
+}
+
+.light .subjects-section .bg-white {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  color: #1e293b !important;
+}
+
+.light .subjects-section .bg-white:hover {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.12) !important;
+}
+
+.light .subjects-section .text-gray-900 {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+.light .subjects-section .text-gray-600 {
+  color: #6b7280 !important;
+  font-weight: 400 !important;
+}
+
+.light .subjects-section .bg-indigo-50 {
+  background-color: #eff6ff !important;
+  color: #1e293b !important;
+}
+
+.light .subjects-section .ring-indigo-200 {
+  border-color: #c7d2fe !important;
+}
+
+.light .subjects-section .text-indigo-700 {
+  color: #4338ca !important;
+}
+
+.light .subjects-grid-container {
+  background-color: transparent !important;
+}
+
+.light .subjects-grid-container .bg-white {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .subjects-grid-container .bg-white:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Review Page - Professional light mode */
+.light .review-page-main {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  color: #1e293b !important;
+}
+
+.light .review-page-title {
+  color: #111827 !important;
+  font-weight: 700 !important;
+  border-color: #e2e8f0 !important;
+}
+
+.light .review-form-container {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .review-form-title {
+  color: #111827 !important;
+  font-weight: 600 !important;
+}
+
+.light .review-textarea {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .review-textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.light .star-rating-btn {
+  background-color: transparent !important;
+  border: none !important;
+}
+
+.light .star-rating-btn .text-yellow-400 {
+  color: #fbbf24 !important;
+}
+
+.light .star-rating-btn .text-gray-300 {
+  color: #d1d5db !important;
+}
+
+.light .star-rating-btn .text-gray-500 {
+  color: #9ca3af !important;
+}
+
+.light .rating-text {
+  color: #6b7280 !important;
+  font-weight: 500 !important;
+}
+
+.light .review-submit-btn {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2) !important;
+}
+
+.light .review-submit-btn:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+  box-shadow: 0 8px 12px -1px rgba(59, 130, 246, 0.3) !important;
+}
+
+.light .reviews-list {
+  background-color: transparent !important;
+}
+
+.light .review-card {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .review-card:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.08) !important;
+}
+
+.light .review-avatar {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2) !important;
+}
+
+.light .review-author {
+  color: #111827 !important;
+  font-weight: 600 !important;
+}
+
+.light .review-date {
+  color: #6b7280 !important;
+  font-weight: 400 !important;
+}
+
+.light .review-actions {
+  color: #9ca3af !important;
+}
+
+.light .delete-btn:hover {
+  color: #dc2626 !important;
+}
+
+.light .review-star {
+  color: #fbbf24 !important;
+}
+
+.light .review-text {
+  color: #374151 !important;
+  line-height: 1.6 !important;
+}
+
+.light .no-reviews {
+  color: #9ca3af !important;
+  font-style: italic !important;
+}
+
+/* Teachers Component - Professional light mode */
+.light .teachers-main {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  color: #1e293b !important;
+}
+
+.light .teachers-title {
+  color: #111827 !important;
+  font-weight: 700 !important;
+  border-color: #e2e8f0 !important;
+}
+
+.light .teachers-grid {
+  background-color: transparent !important;
+}
+
+.light .teacher-card {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .teacher-card:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 8px 12px -1px rgba(0, 0, 0, 0.08) !important;
+  transform: scale(1.05) !important;
+}
+
+.light .teacher-avatar {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2) !important;
+}
+
+.light .teacher-avatar-fallback {
+  color: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+}
+
+.light .teacher-name {
+  color: #111827 !important;
+  font-weight: 600 !important;
+}
+
+.light .teacher-experience {
+  color: #6b7280 !important;
+}
+
+.light .teacher-experience-years {
+  color: #111827 !important;
+  font-weight: 500 !important;
+}
+
+.light .teacher-subject {
+  color: #6b7280 !important;
+}
+
+.light .teacher-subject-name {
+  color: #111827 !important;
+  font-weight: 500 !important;
+}
+
+.light .teacher-view-btn {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2) !important;
+}
+
+.light .teacher-view-btn:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+  box-shadow: 0 8px 12px -1px rgba(59, 130, 246, 0.3) !important;
+}
+
+.light .no-teachers {
+  color: #9ca3af !important;
+  font-style: italic !important;
+}
+
+.light .teacher-modal-overlay {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+.light .teacher-modal {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2) !important;
+  color: #1e293b !important;
+}
+
+.light .teacher-modal-close {
+  color: #9ca3af !important;
+}
+
+.light .teacher-modal-close:hover {
+  color: #111827 !important;
+}
+
+.light .teacher-modal-avatar {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2) !important;
+}
+
+.light .teacher-modal-avatar-fallback {
+  color: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+}
+
+.light .teacher-modal-name {
+  color: #111827 !important;
+  font-weight: 600 !important;
+}
+
+.light .teacher-modal-subject {
+  color: #6b7280 !important;
+}
+
+.light .teacher-modal-bio {
+  color: #374151 !important;
+  line-height: 1.6 !important;
+}
+
+.light .study-page-title {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.light .study-page-nav {
+  background-color: #ffffff !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .study-page-back-btn {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .study-page-back-btn:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.light .study-page-tab {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .study-page-tab:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.light .study-page-tab.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important;
+}
+
+.light .study-page-main {
+  background-color: #f8fafc !important;
+}
+
+.light .study-page-content {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  color: #1e293b !important;
+}
+
+/* Course Create page - Better backgrounds and borders */
+.light .course-create-card {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .course-create-button {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .course-create-button:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+/* Course Create inputs - Professional styling */
+.light .course-create-input {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .course-create-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Course Create upload area - Professional styling */
+.light .course-create-upload {
+  background-color: #f8fafc !important;
+  border: 2px dashed #cbd5e1 !important;
+  color: #64748b !important;
+}
+
+.light .course-create-upload:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Course Create labels and text */
+.light .course-create-label {
+  color: #374151 !important;
+  font-weight: 500 !important;
+}
+
+.light .course-create-upload-text {
+  color: #1e293b !important;
+  font-weight: 500 !important;
+}
+
+.light .course-create-upload-hint {
+  color: #6b7280 !important;
+  font-weight: 400 !important;
+}
+
+.light .course-create-currency {
+  color: #6b7280 !important;
+}
+
+/* Course Create heading */
+.light .course-create-heading {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+/* Course List page - Better backgrounds and borders */
+.light .course-list-card {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Course List inputs - Professional styling */
+.light .course-list-input {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .course-list-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Course List select - Professional styling */
+.light .course-list-select {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .course-list-select:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Course List button - Professional styling */
+.light .course-list-button {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .course-list-button:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+/* Course Description page - Better backgrounds and borders */
+.light .course-desc-main {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%) !important;
+  min-height: 100vh !important;
+}
+
+.light .course-desc-card {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Course Description title and labels */
+.light .course-desc-title {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+.light .course-desc-label {
+  color: #374151 !important;
+  font-weight: 500 !important;
+}
+
+/* Course Description price gradient */
+.light .course-desc-price {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #ffffff !important;
+}
+
+/* Course Description details */
+.light .course-desc-detail {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .course-desc-detail .text-indigo-500 {
+  color: #4f46e5 !important;
+}
+
+.light .course-desc-detail .text-green-500 {
+  color: #059669 !important;
+}
+
+.light .course-desc-detail .text-red-500 {
+  color: #dc2626 !important;
+}
+
+.light .course-desc-detail .text-yellow-500 {
+  color: #d97706 !important;
+}
+
+/* Course Description teacher cards */
+.light .course-desc-teacher {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .course-desc-teacher-name {
+  color: #111827 !important;
+  font-weight: 600 !important;
+}
+
+.light .course-desc-teacher-subject {
+  color: #6b7280 !important;
+  font-weight: 400 !important;
+}
+
+/* Course Description description and lists */
+.light .course-desc-description {
+  color: #374151 !important;
+}
+
+.light .course-desc-list {
+  color: #374151 !important;
+}
+
+.light .course-desc-list-item {
+  color: #1e293b !important;
+}
+
+/* Course Description buttons */
+.light .course-desc-enroll-btn {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.3) !important;
+}
+
+.light .course-desc-enroll-btn:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+  box-shadow: 0 15px 25px -5px rgba(59, 130, 246, 0.4) !important;
+}
+
+.light .course-desc-back-btn {
+  background-color: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.light .course-desc-back-btn:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+/* Course Create/Course List main background */
+.light .bg-slate-950 {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%) !important;
+  min-height: 100vh !important;
+}
+
+/* Contact Us page main background - Professional gradient */
+.light .bg-slate-950 {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%) !important;
+  min-height: 100vh !important;
+}
+
+/* Contact Us page - Professional light mode colors */
+.light .contactus-text,
+.light .contactus-heading,
+.light .contactus-subheading,
+.light .contactus-label,
+.light .contactus-input,
+.light .contactus-button,
+.light .contactus-info-text,
+.light .contactus-info-heading,
+.light .contactus-social-text {
+  color: #1e293b !important;
+}
+
+/* Contact Us page - Better backgrounds and borders */
+.light .bg-slate-900\/90 {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .bg-slate-800\/50 {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Contact Us inputs - Professional styling */
+.light .contactus-input {
+  background-color: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light .contactus-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Contact Us button - Professional styling */
+.light .contactus-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.3) !important;
+}
+
+.light .contactus-button:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%) !important;
+  box-shadow: 0 15px 25px -5px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Contact Us info cards - Professional styling */
+.light .contactus-info-heading {
+  color: #1e293b !important;
+  font-weight: 600 !important;
+}
+
+.light .contactus-info-text {
+  color: #64748b !important;
+  font-weight: 400 !important;
+}
+
+/* Contact Us social icons - Professional colors */
+.light .contactus-social-text {
+  color: #64748b !important;
+}
+
+.light .contactus-social-text:hover {
+  color: #3b82f6 !important;
+}
+
+/* Contact Us page - Better icon colors */
+.light .text-blue-400 {
+  color: #3b82f6 !important;
+}
+
+.light .text-purple-400 {
+  color: #8b5cf6 !important;
+}
+
+.light .text-green-400 {
+  color: #10b981 !important;
+}
+
+.light .text-pink-400 {
+  color: #ec4899 !important;
+}
+
+.light .text-slate-400 {
+  color: #64748b !important;
+}
+
+/* Background colors - Professional light theme */
+.light .bg-slate-900 {
+  background-color: #ffffff !important;
+}
+
+.light .bg-slate-950 {
+  background-color: #f8fafc !important;
+}
+
+.light .bg-slate-800 {
+  background-color: #f1f5f9 !important;
+}
+
+.light .bg-slate-700 {
+  background-color: #e2e8f0 !important;
+}
+
+.light .bg-slate-600 {
+  background-color: #cbd5e1 !important;
+}
+
+.light .bg-gray-800 {
+  background-color: #f1f5f9 !important;
+}
+
+.light .bg-gray-700 {
+  background-color: #e2e8f0 !important;
+}
+
+.light .bg-gray-600 {
+  background-color: #cbd5e1 !important;
+}
+
+/* Card backgrounds */
+.light .bg-gray-800\/50 {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .bg-slate-900\/50 {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .bg-slate-800\/30 {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.light .bg-slate-800\/80 {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Border colors */
+.light .border-slate-800 {
+  border-color: #e2e8f0 !important;
+}
+
+.light .border-slate-700 {
+  border-color: #cbd5e1 !important;
+}
+
+.light .border-slate-600 {
+  border-color: #94a3b8 !important;
+}
+
+.light .border-gray-700 {
+  border-color: #cbd5e1 !important;
+}
+
+/* Button colors - High contrast */
+.light .bg-gray-600 {
+  background-color: #475569 !important;
+  color: #ffffff !important;
+  border: 1px solid #334155 !important;
+}
+
+.light .bg-gray-700 {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+  border: 1px solid #1e293b !important;
+}
+
+.light .bg-blue-600 {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.light .bg-indigo-600 {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+.light .bg-green-500 {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+}
+
+/* Input fields */
+.light input,
+.light textarea,
+.light select {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.light input:focus,
+.light textarea:focus,
+.light select:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+  outline: none !important;
+}
+
+/* Navbar specific */
+.light .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.light .border-slate-200\/50 {
+  border-color: #e2e8f0 !important;
+}
+
+/* Footer */
+.light .bg-gray-100 {
+  background-color: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+/* Sidebar and navigation */
+.light .bg-gray-800\/50 {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Gradients - Light and professional */
+.light .from-gray-900 {
+  --tw-gradient-from: rgb(248 250 252) !important;
+}
+
+.light .via-gray-800 {
+  --tw-gradient-via: rgb(241 245 249) !important;
+}
+
+.light .to-gray-900 {
+  --tw-gradient-to: rgb(248 250 252) !important;
+}
+
+.light .from-slate-900 {
+  --tw-gradient-from: rgb(255 255 255) !important;
+}
+
+.light .via-indigo-950 {
+  --tw-gradient-via: rgb(248 250 252) !important;
+}
+
+.light .to-slate-950 {
+  --tw-gradient-to: rgb(248 250 252) !important;
+}
+
+/* Light mode gradients - Professional colors */
+.light .from-blue-600 {
+  --tw-gradient-from: rgb(37 99 235) !important;
+}
+
+.light .via-purple-600 {
+  --tw-gradient-via: rgb(168 85 247) !important;
+}
+
+.light .to-pink-600 {
+  --tw-gradient-to: rgb(236 72 153) !important;
+}
+
+/* Icons and accents - High visibility */
+.light .text-blue-400 {
+  color: #2563eb !important;
+}
+
+.light .text-indigo-400 {
+  color: #4f46e5 !important;
+}
+
+.light .text-green-400 {
+  color: #059669 !important;
+}
+
+.light .text-pink-500 {
+  color: #db2777 !important;
+}
+
+.light .text-orange-500 {
+  color: #ea580c !important;
+}
+
+/* Hover states */
+.light .hover\:bg-slate-100:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.light .hover\:bg-gray-700:hover {
+  background-color: #334155 !important;
+}
+
+.light .hover\:bg-gray-600:hover {
+  background-color: #475569 !important;
+}
+
+.light .hover\:text-blue-400:hover {
+  color: #1d4ed8 !important;
+}
+
+/* Better shadows for light mode */
+.light .shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08) !important;
+}
+
+.light .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Dark theme styles (default - keep existing) */
+.dark {
+  color-scheme: dark;
+  background-color: #0f172a !important;
+}
+
+/* Theme transition */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Force dark mode for specific gradients */
+.dark .from-blue-600 {
+  --tw-gradient-from: rgb(37 99 235) !important;
+}
+
+.dark .via-purple-600 {
+  --tw-gradient-via: rgb(147 51 234) !important;
+}
+
+.dark .to-pink-600 {
+  --tw-gradient-to: rgb(219 39 119) !important;
+}
+
+/* Light mode specific fixes */
+.light .bg-gradient-to-br {
+  background: linear-gradient(to bottom right, var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to)) !important;
+}
+
+/* Override any remaining dark styles in light mode */
+.light .bg-gradient-to-br.from-slate-900 {
+  background: linear-gradient(to bottom right, #ffffff, #f8fafc, #f1f5f9) !important;
+}
+
+/* Ensure all text is visible in light mode */
+.light .text-slate-300,
+.light .text-slate-400,
+.light .text-slate-200,
+.light .text-white,
+.light .text-white\/70,
+.light .text-white\/80,
+.light .text-slate-100,
+.light .text-slate-700,
+.light .text-slate-600,
+.light .text-slate-500,
+.light .text-blue-400,
+.light .text-indigo-400,
+.light .text-green-400,
+.light .text-pink-500,
+.light .text-orange-500 {
+  color: #1e293b !important;
+}

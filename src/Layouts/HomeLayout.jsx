@@ -13,6 +13,7 @@ import { BsPostcard } from "react-icons/bs";
 
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import ThemeToggle from "../Components/ThemeToggle";
 import { logout } from "../Redux/Slices/AuthSlice";
 
 function HomeLayout({ children }) {
@@ -40,10 +41,13 @@ function HomeLayout({ children }) {
       <div className="drawer absolute left-0 z-50 w-fit">
         <input id="my-drawer" type="checkbox" className="drawer-toggle" />
         <div className="drawer-content">
-          {/* Menu button */}
-          <label htmlFor="my-drawer" className="cursor-pointer relative">
-            <FiMenu size="32px" className="font-bold text-white m-4" />
-          </label>
+          <div className="flex items-center gap-3">
+            {/* Menu button */}
+            <label htmlFor="my-drawer" className="cursor-pointer relative">
+              <FiMenu size="32px" className="font-bold text-white m-4" />
+            </label>
+            <ThemeToggle />
+          </div>
         </div>
 
         <div className="drawer-side z-50">
