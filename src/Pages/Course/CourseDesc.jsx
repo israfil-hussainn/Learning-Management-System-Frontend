@@ -124,17 +124,7 @@ function CourseDesc() {
   return (
     <HomeLayout>
       <div className="min-h-screen  dark:bg-slate-950 px-4 py-6 md:px-10 md:py-10 flex flex-col items-center course-desc-main">
-        <div className="w-full max-w-5xl mb-1 flex items-center justify-between gap-3 mt-3">
-          <button
-            onClick={() => navigate(-1)}
-            className="relative z-50 inline-flex items-center px-4  bg-white border rounded-xl"
-          >
-            Go back
-          </button>
-          <div className="text-sm font-semibold text-slate-600 dark:text-slate-300">
-            Course details
-          </div>
-        </div>
+       
 
         {/* Top Section */}
         <motion.div
@@ -204,7 +194,7 @@ function CourseDesc() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 <div className="flex items-center gap-3 p-3  dark:bg-slate-800/60 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition course-desc-detail">
                   <FaClock className="text-indigo-500 text-lg" />
-                  <p className="text-gray-200 dark:text-slate-200 font-medium">
+                  <p className="text-gray-100 course-desc-label dark:text-black font-medium">
                     Duration:{" "}
                     {(() => {
                       const duration = getDurationParts(
@@ -231,7 +221,7 @@ function CourseDesc() {
                 </div>
                 <div className="flex items-center gap-3 p-3 dark:bg-slate-800/60 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition course-desc-detail">
                   <FaCalendarAlt className="text-green-500 text-lg" />
-                  <p className="text-gray-200 dark:text-slate-200 font-medium">
+                  <p className="text-gray-100 dark:text-slate-200 course-desc-label font-medium">
                     Start:{" "}
                     <span className="font-semibold">
                       {formatDate(singleCourse?.startDate)}
@@ -240,7 +230,7 @@ function CourseDesc() {
                 </div>
                 <div className="flex items-center gap-3 p-3 dark:bg-slate-800/60 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition">
                   <FaHourglassEnd className="text-red-500 text-lg" />
-                  <p className="text-gray-200 dark:text-slate-200 font-medium">
+                  <p className="text-gray-100 dark:text-slate-200 course-desc-label font-medium">
                     End:{" "}
                     <span className="font-semibold">
                       {formatDate(singleCourse?.endDate)}
@@ -249,7 +239,7 @@ function CourseDesc() {
                 </div>
                 <div className="flex items-center gap-3 p-3  dark:bg-slate-800/60 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition">
                   <FaBook className="text-yellow-500 text-lg" />
-                  <p className="text-gray-200 dark:text-slate-200 font-medium">
+                  <p className="text-gray-100 dark:text-slate-200 course-desc-label font-medium">
                     Validity:{" "}
                     <span className="font-semibold">
                       {formatDate(singleCourse?.courseValidity)}
